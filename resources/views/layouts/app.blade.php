@@ -15,8 +15,8 @@
                 <a href="{{ route('home') }}" class="brand" aria-label="Fundación Pies Descalzos — inicio">
                     <span class="brand-mark" aria-hidden="true">
                         <svg viewBox="0 0 40 40" width="40" height="40">
-                            <circle cx="20" cy="20" r="18" fill="#0d9488"/>
-                            <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#f59e0b"/>
+                            <circle cx="20" cy="20" r="18" fill="#2E7D32"/>
+                            <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#1565C0"/>
                         </svg>
                     </span>
                     <span class="brand-text">
@@ -25,22 +25,11 @@
                     </span>
                 </a>
 
-                <div class="navbar-actions">
-                    <a href="#donar" class="btn btn-accent">Donar</a>
-                    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu">
-                        <span>Menú</span>
-                        <span class="menu-burger" aria-hidden="true">
-                            <i></i><i></i><i></i>
-                        </span>
-                    </button>
-                </div>
-
                 <div class="site-menu" id="siteMenu">
-                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Inicio</a>
-                    <a href="{{ route('quienes-somos') }}" class="{{ request()->routeIs('quienes-somos') ? 'is-active' : '' }}">Quiénes Somos</a>
-                    <a href="{{ route('blog') }}" class="{{ request()->routeIs('blog') ? 'is-active' : '' }}">Blog</a>
-                    <a href="{{ route('contacto') }}" class="{{ request()->routeIs('contacto') ? 'is-active' : '' }}">Contacto</a>
-                    <a href="#donar" class="btn btn-accent">Donar</a>
+                    <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Inicio</a>
+                    <a href="{{ route('quienes-somos') }}" class="nav-link {{ request()->routeIs('quienes-somos') ? 'active' : '' }}">Quiénes Somos</a>
+                    <a href="{{ route('blog') }}" class="nav-link {{ request()->routeIs('blog') ? 'active' : '' }}">Blog</a>
+                    <a href="{{ route('contacto') }}" class="nav-link {{ request()->routeIs('contacto') ? 'active' : '' }}">Contacto</a>
                 </div>
             </nav>
         </header>

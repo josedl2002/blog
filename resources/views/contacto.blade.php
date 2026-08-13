@@ -3,89 +3,74 @@
 @section('title', 'Contacto — Fundación Pies Descalzos')
 
 @section('content')
-    {{-- Cabecera de sección --}}
-    <section class="page-hero">
+    {{-- Hero del Contacto --}}
+    <section class="hero-section">
         <div class="container">
-            <span class="eyebrow">Escríbenos</span>
-            <h1>Contacto</h1>
-            <p>¿Tienes preguntas, quieres aliarte con nosotros o ser parte del equipo? Estamos aquí para ti.</p>
+            <div class="max-w-2xl mx-auto text-center">
+                <h1 class="text-4xl font-bold text-primary leading-tight mb-4">Contacto</h1>
+                <p class="text-base text-text-muted mb-8">
+                    ¿Tienes preguntas, quieres aliarte con nosotros o ser parte del equipo? Estamos aquí para ti.
+                </p>
+            </div>
         </div>
     </section>
 
-    {{-- Correos --}}
-    <section class="container contact-section">
-        <h2 class="section-heading">Correos de atención</h2>
-        <div class="pill-row">
-            <a href="mailto:tesoreria@piesdescalzos.org" class="pill">Tesoreria</a>
-            <a href="mailto:soporte@piesdescalzos.org" class="pill">Soporte</a>
-            <a href="mailto:alianzas@piesdescalzos.org" class="pill">Alianzas</a>
+    {{-- Formulario de Suscripción --}}
+    <section class="section-padding" style="background: var(--color-bg); padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
+        <div class="container">
+            <div class="max-w-md mx-auto">
+                <h2 class="text-2xl font-bold text-primary mb-4">Mantente al día</h2>
+                <p class="text-text-muted mb-6">Recibe nuestras noticias e historias directamente en tu correo.</p>
+                <form class="newsletter-form" action="#" method="post">
+                    <div class="grid gap-3">
+                        <input type="email" name="email" placeholder="Tu correo electrónico" required 
+                               class="w-full p-3 border border-var(--color-border) rounded-md focus:outline-none focus:border-var(--color-primary) transition-colors">
+                        <button type="submit" class="btn btn-primary w-full">
+                            Suscribirme
+                        </button>
+                    </div>
+                </form>
+                <p class="text-text-muted text-sm mt-4">No compartimos tus datos con terceros.</p>
+            </div>
         </div>
     </section>
 
     {{-- Sedes --}}
-    <section class="container contact-section">
-        <h2 class="section-heading">Nuestras sedes</h2>
-        <div class="sedes-grid">
-            <div class="sede">
-                <h3>Antioquia</h3>
-                <span class="sede-encargado">Encargado: María Pérez</span>
-            </div>
-            <div class="sede">
-                <h3>Quibdó</h3>
-                <span class="sede-encargado">Encargado: Juan Torres</span>
-            </div>
-            <div class="sede">
-                <h3>La Guajira</h3>
-                <span class="sede-encargado">Encargado: Ana Gómez</span>
-            </div>
-            <div class="sede">
-                <h3>Córdoba</h3>
-                <span class="sede-encargado">Encargado: Luis Díaz</span>
-            </div>
-            <div class="sede">
-                <h3>Cartagena</h3>
-                <span class="sede-encargado">Encargado: Camila Ruiz</span>
-            </div>
-            <div class="sede">
-                <h3>Bogotá</h3>
-                <span class="sede-encargado">Encargado: David Mora</span>
-            </div>
-        </div>
-    </section>
-
-    {{-- Convocatorias --}}
-    <section class="container contact-section">
-        <h2 class="section-heading">Convocatorias abiertas</h2>
-        <div class="conv-table">
-            <div class="conv-row conv-head">
-                <span>Vacante</span>
-                <span>Inicio</span>
-                <span>Cierre</span>
-                <span>Estado</span>
-            </div>
-            <div class="conv-row">
-                <span>Coordinador pedagógico</span>
-                <span>01 Mar 2026</span>
-                <span>15 Mar 2026</span>
-                <span class="badge badge-open">ABIERTA</span>
-            </div>
-            <div class="conv-row">
-                <span>Docente de arte</span>
-                <span>01 Abr 2026</span>
-                <span>20 Abr 2026</span>
-                <span class="badge badge-open">ABIERTA</span>
-            </div>
-            <div class="conv-row">
-                <span>Nutricionista</span>
-                <span>10 Ene 2026</span>
-                <span>30 Ene 2026</span>
-                <span class="badge badge-closed">CERRADA</span>
-            </div>
-            <div class="conv-row">
-                <span>Profesional de comunicaciones</span>
-                <span>05 Feb 2026</span>
-                <span>28 Feb 2026</span>
-                <span class="badge badge-closed">CERRADA</span>
+    <section class="section-padding" style="padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Nuestras Sedes</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4>Antioquia</h4>
+                            <p>Encargado: María Pérez</p>
+                        </div>
+                        <div>
+                            <h4>Quibdó</h4>
+                            <p>Encargado: Juan Torres</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4>La Guajira</h4>
+                            <p>Encargado: Ana Gómez</p>
+                        </div>
+                        <div>
+                            <h4>Córdoba</h4>
+                            <p>Encargado: Luis Díaz</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-3">Convocatorias Abiertas</h3>
+                    <div class="space-y-4">
+                        <div class="pill pill-secondary text-sm">Coordinador pedagógico - ABIERTA</div>
+                        <div class="pill pill-secondary text-sm">Docente de arte - ABIERTA</div>
+                        <div class="pill pill-closed text-sm">Nutricionista - CERRADA</div>
+                        <div class="pill pill-closed text-sm">Profesional de comunicaciones - CERRADA</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

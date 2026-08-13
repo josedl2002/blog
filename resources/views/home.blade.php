@@ -1,65 +1,118 @@
 @extends('layouts.app')
 
-@section('title', 'Fundación Pies Descalzos — Que ningún niño o niña se quede atrás')
+@section('title', 'Blog — Fundación Pies Descalzos')
 
 @section('content')
-    {{-- Hero --}}
+    {{-- Hero Section - 2 Columnas con Carrusel --}}
     <section class="hero">
-        <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
-        <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
-        <span class="hero-dot hero-dot--1" aria-hidden="true"></span>
-        <span class="hero-dot hero-dot--2" aria-hidden="true"></span>
-
-        <div class="container hero-inner">
-            <div class="hero-copy">
-                <span class="eyebrow">Educación para transformar vidas</span>
-                <h1>Que ningún niño o niña se quede atrás</h1>
-                <p class="hero-lead">
-                    Trabajamos para que cada niña y niño en Colombia acceda a una educación de calidad,
-                    con amor, arte y comunidad.
-                </p>
-                <div class="hero-actions">
-                    <a href="#donar" class="btn btn-accent btn-lg">Quiero donar</a>
-                    <a href="{{ route('quienes-somos') }}" class="btn btn-ghost btn-lg">Conócenos</a>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="text-4xl font-bold text-primary leading-tight">
+                        Historias de transformación y esperanza
+                    </h1>
+                    <p class="text-base text-text-muted leading-relaxed">
+                        Descubre las últimas noticias, avances de nuestros proyectos y testimonios
+                        de comunidades que hemos acompañado en Colombia.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="/blog" class="btn btn-primary">
+                            Explorar todas las notas
+                        </a>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <svg viewBox="0 0 320 320" width="320" height="320">
-                    <circle cx="160" cy="160" r="150" fill="#0d9488"/>
-                    <path d="M160 40 C210 90 250 150 220 230 C190 300 120 300 95 220 C70 140 110 80 160 40 Z" fill="#f59e0b"/>
-                    <circle cx="240" cy="90" r="22" fill="#fff"/>
-                    <circle cx="95" cy="240" r="18" fill="#fff" opacity="0.85"/>
-                </svg>
+                <div class="hero-image">
+                    <div class="hero-carousel">
+                        <!-- Slides -->
+                        <div class="hero-carousel-slides">
+                            <div class="hero-carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Proyecto educativo en Colombia" 
+                                     class="hero-image-img">
+                            </div>
+                            <div class="hero-carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Voluntariado comunitario" 
+                                     class="hero-image-img">
+                            </div>
+                            <div class="hero-carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Alimentación escolar" 
+                                     class="hero-image-img">
+                            </div>
+                        </div>
+                        
+                        <!-- Controles -->
+                        <div class="hero-carousel-controls">
+                            <button class="prev" aria-label="Slider anterior">
+                                ←
+                            </button>
+                            <button class="next" aria-label="Slider siguiente">
+                                →
+                            </button>
+                        </div>
+                        
+                        <!-- Indicadores -->
+                        <div class="hero-carousel-dots">
+                            <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+                            <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+                            <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    {{-- Sección de acción --}}
-    <section class="container action-section" id="donar">
-        <div class="action-grid">
-            <article class="card card-image">
-                <div class="card-image-media"></div>
-                <div class="card-body">
-                    <h2>Donación regular</h2>
-                    <p>
-                        Con tu aporte mensual sostenemos colegios, alimentación y materiales educativos
-                        para miles de niños y niñas.
-                    </p>
-                    <a href="#" class="btn btn-primary">Haz tu donación</a>
-                </div>
-            </article>
+    {{-- Sección de Noticias Destacadas --}}
+    <section class="news-section">
+        <div class="container">
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=400&auto=format&fit=crop" 
+                         alt="Nuevo colegio" 
+                         class="news-image">
+                    <div class="news-body">
+                        <div class="news-meta">
+                            <span>12 Ago 2026</span>
+                            <span>/ Noticias</span>
+                        </div>
+                        <h3 class="news-title">Abrimos un nuevo colegio en La Guajira</h3>
+                        <p class="news-excerpt">Más de 400 niños y niñas inician su año escolar en una nueva infraestructura educativa con aulas dignas y materiales didácticos.</p>
+                        <a href="/blog" class="read-more">Leer más</a>
+                    </div>
+                </article>
 
-            <article class="card card-wavy">
-                <div class="card-body">
-                    <span class="eyebrow eyebrow--dark">Sé parte del cambio</span>
-                    <h2>Voluntariado</h2>
-                    <p>
-                        Suma tu tiempo y talento: acompaña procesos pedagógicos, artísticos y comunitarios
-                        junto a nuestros equipos en territorio.
-                    </p>
-                    <a href="#" class="btn btn-accent">Únete como voluntario</a>
-                </div>
-            </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=400&auto=format&fit=crop" 
+                         alt="Voluntariado" 
+                         class="news-image">
+                    <div class="news-body">
+                        <div class="news-meta">
+                            <span>28 Jul 2026</span>
+                            <span>/ Proyectos</span>
+                        </div>
+                        <h3 class="news-title">Voluntariado: 200 jóvenes transforman su comunidad</h3>
+                        <p class="news-excerpt">Una jornada de arte y recreación que dejó huella en los barrios de Quibdó, fortaleciendo el tejido social y el desarrollo local.</p>
+                        <a href="/blog" class="read-more">Leer más</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=400&auto=format&fit=crop" 
+                         alt="Alimentación" 
+                         class="news-image">
+                    <div class="news-body">
+                        <div class="news-meta">
+                            <span>15 Jul 2026</span>
+                            <span>/ Nutrición</span>
+                        </div>
+                        <h3 class="news-title">Resultados del programa de alimentación escolar</h3>
+                        <p class="news-excerpt">Compartimos los logros y aprendizajes de nuestro programa nutricional del último semestre, beneficiando a más de 15,000 estudiantes.</p>
+                        <a href="/blog" class="read-more">Leer más</a>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 @endsection
