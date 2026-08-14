@@ -8,10 +8,11 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <h1 class="text-4xl font-bold text-primary leading-tight">
+                    <p class="hero-eyebrow">Noticias y novedades</p>
+                    <h1 class="text-primary">
                         Historias de transformación y esperanza
                     </h1>
-                    <p class="text-base text-text-muted leading-relaxed">
+                    <p class="text-text-muted">
                         Descubre las últimas noticias, avances de nuestros proyectos y testimonios
                         de comunidades que hemos acompañado en Colombia.
                     </p>
@@ -67,6 +68,10 @@
     {{-- Sección de Noticias Destacadas --}}
     <section class="news-section">
         <div class="container">
+            <div class="section-header">
+                <p class="section-kicker">Destacadas</p>
+                <h2 class="section-title">Últimas noticias</h2>
+            </div>
             <div class="news-grid">
                 <article class="news-card">
                     <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=400&auto=format&fit=crop" 

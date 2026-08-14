@@ -7,10 +7,9 @@
     <section class="hero-section">
         <div class="container">
             <div class="max-w-2xl mx-auto text-center">
-                <h1 class="text-4xl font-bold text-primary leading-tight mb-4">
-                    Noticias e Historias
-                </h1>
-                <p class="text-base text-text-muted mb-8">
+                <p class="section-kicker">Nuestro blog</p>
+                <h1 class="text-primary mb-4">Noticias e Historias</h1>
+                <p class="text-lg text-text-muted">
                     Historias de transformación, avances de nuestros proyectos y novedades de la fundación.
                 </p>
             </div>
