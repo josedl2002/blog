@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\loginController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -29,3 +30,17 @@ Route::prefix('admin')->group(function () {
         ->except(['show', 'create', 'edit'])
         ->names('admin.categories');
 });
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [loginController::class, 'index'])->name('login');
+    Route::post('/login', [loginController::class, 'authenticate']);
+});
+
+Route::middleware('auth')->group(function () {
+    //Rutas exclisivas del usuario.
+});
+
+Route::post('/logout', [loginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+

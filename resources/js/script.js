@@ -6,7 +6,29 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeroCarousel();
     // Inicializar paginación y filtro reactivos del blog
     initReactiveBlog();
+    initPasswordToggle();
 });
+
+function initPasswordToggle() {
+    document.querySelectorAll('[data-password-toggle]').forEach(function(button) {
+        const input = document.querySelector(button.getAttribute('data-password-toggle'));
+        if (!input) return;
+
+        const eyeOpen = button.querySelector('.eye-open');
+        const eyeOff = button.querySelector('.eye-off');
+
+        button.addEventListener('click', function() {
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+
+            eyeOpen.classList.toggle('hidden', !isPassword);
+            eyeOff.classList.toggle('hidden', isPassword);
+
+            button.setAttribute('aria-pressed', String(isPassword));
+            button.setAttribute('aria-label', isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        });
+    });
+}
 
 function initHeroCarousel() {
     const container = document.querySelector('.hero-carousel');
