@@ -19,31 +19,47 @@ function initHeroCarousel() {
     
     let currentSlide = 0;
     const totalSlides = slides.length;
-    
+    const autoDelay = 3000;
+    let autoTimer = null;
+
     function showSlide(index) {
-        // Ocultar todas las slides
-        slides.forEach(slide => {
-            slide.style.display = 'none';
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
         });
-        
-        // Mostrar slide actual
-        slides[index].style.display = 'block';
-        
-        // Actualizar puntos activos
+
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === index);
         });
+    }
+
+    function nextSlide() {
+        currentSlide = currentSlide === totalSlides - 1 ? 0 : currentSlide + 1;
+        showSlide(currentSlide);
+    }
+
+    function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(nextSlide, autoDelay);
+    }
+
+    function stopAuto() {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
     }
     
     // Event listeners para flechas
     prevBtn.addEventListener('click', function() {
         currentSlide = currentSlide === 0 ? totalSlides - 1 : currentSlide - 1;
         showSlide(currentSlide);
+        startAuto();
     });
     
     nextBtn.addEventListener('click', function() {
         currentSlide = currentSlide === totalSlides - 1 ? 0 : currentSlide + 1;
         showSlide(currentSlide);
+        startAuto();
     });
     
     // Event listeners para puntos
@@ -51,9 +67,17 @@ function initHeroCarousel() {
         dot.addEventListener('click', function() {
             currentSlide = index;
             showSlide(currentSlide);
+            startAuto();
         });
     });
+
+    // Pausar el auto-avance mientras el usuario interactúa con el carrusel
+    container.addEventListener('mouseenter', stopAuto);
+    container.addEventListener('mouseleave', startAuto);
+    container.addEventListener('touchstart', stopAuto, { passive: true });
+    container.addEventListener('touchend', startAuto, { passive: true });
     
     // Inicializar mostrando el primer slide
     showSlide(0);
+    startAuto();
 }

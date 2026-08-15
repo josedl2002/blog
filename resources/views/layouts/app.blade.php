@@ -56,13 +56,6 @@
                             </label>
                         </form>
                     </div>
-
-                    <figure class="footer-photo" aria-hidden="true">
-                        <div class="photo-frame">
-                            <span class="photo-sun"></span>
-                            <span class="photo-hills"></span>
-                        </div>
-                    </figure>
                 </div>
 
                 <div class="footer-columns">
@@ -78,7 +71,7 @@
                     <div class="footer-col">
                         <h3>Formas de ayudar</h3>
                         <ul>
-                            <li><a href="#">Donación regular</a></li>
+                            <li><a href="{{ route('donar') }}">Donación regular</a></li>
                             <li><a href="#">Voluntariado</a></li>
                             <li><a href="#">Alianzas</a></li>
                             <li><a href="#">Padrino empresarial</a></li>

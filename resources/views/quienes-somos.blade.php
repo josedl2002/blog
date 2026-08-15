@@ -19,16 +19,14 @@
     {{-- Misión y Visión --}}
     <section class="section-padding">
         <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="mission-card">
-                    <span class="mission-icon" aria-hidden="true">🎯</span>
                     <h3 class="mission-title">Nuestra Misión</h3>
                     <p class="text-text-muted leading-relaxed">
                         Garantizar educación pública de calidad para la niñez colombiana, fortaleciendo proyectos pedagógicos, nutricionales y comunitarios en alianza con las familias y los territorios.
                     </p>
                 </div>
                 <div class="mission-card">
-                    <span class="mission-icon" aria-hidden="true">🌟</span>
                     <h3 class="mission-title">Nuestra Visión</h3>
                     <p class="text-text-muted leading-relaxed">
                         Un país donde ninguna niña o niño se quede atrás y donde la educación sea el motor del desarrollo social y la construcción de paz.
@@ -45,7 +43,7 @@
                 <p class="section-kicker">Nuestro impacto</p>
                 <h2 class="section-title">Resultados que inspiran</h2>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                 <div class="stat-card">
                     <p class="stat-number">+280,000</p>
                     <p class="stat-label">Beneficiados</p>

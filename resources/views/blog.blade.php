@@ -17,7 +17,7 @@
     </section>
 
     {{-- Grilla de Artículos --}}
-    <section class="news-section" style="padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
+    <section class="news-section">
         <div class="container">
             <div class="news-grid">
                 <article class="news-card">
