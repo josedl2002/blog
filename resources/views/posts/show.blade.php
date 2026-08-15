@@ -20,6 +20,19 @@
     <section class="section-padding">
         <div class="container">
             <div class="max-w-3xl mx-auto">
+                {{-- Breadcrumb --}}
+                <nav class="breadcrumb" aria-label="Ruta de navegación">
+                    <a href="{{ route('home') }}">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ route('blog') }}">Blog</a>
+                    @if ($post->category)
+                        <span aria-hidden="true">/</span>
+                        <a href="{{ route('blog', ['categoria' => $post->category->slug]) }}">{{ $post->category->name }}</a>
+                    @endif
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">{{ $post->title }}</span>
+                </nav>
+
                 {{-- Imagen de portada --}}
                 <figure class="post-cover">
                     <img src="{{ $post->coverImageUrl() }}" alt="{{ $post->title }}">
@@ -77,15 +90,24 @@
                 <div class="news-grid">
                     @foreach ($relatedPosts as $related)
                         <article class="news-card">
-                            <img src="{{ $related->coverImageUrl() }}"
-                                 alt="{{ $related->title }}"
-                                 class="news-image">
+                            <figure class="news-media">
+                                <img src="{{ $related->coverImageUrl() }}"
+                                     alt="{{ $related->title }}"
+                                     loading="lazy"
+                                     class="news-image">
+                                @if ($related->category)
+                                    <span class="news-category-chip">{{ $related->category->name }}</span>
+                                @endif
+                            </figure>
                             <div class="news-body">
                                 <div class="news-meta">
                                     <span>{{ $related->published_at->translatedFormat('j M Y') }}</span>
-                                    <span>/ {{ $related->category?->name }}</span>
                                 </div>
-                                <h3 class="news-title font-semibold">{{ $related->title }}</h3>
+                                <h3 class="news-title">
+                                    <a href="{{ route('blog.show', $related->slug) }}" class="stretched-link">
+                                        {{ $related->title }}
+                                    </a>
+                                </h3>
                                 <p class="news-excerpt">{{ $related->excerpt }}</p>
                                 <a href="{{ route('blog.show', $related->slug) }}" class="read-more">Leer más</a>
                             </div>

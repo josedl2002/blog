@@ -25,7 +25,15 @@ class PostController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.posts.index', ['posts' => $posts]);
+        return view('admin.posts.index', [
+            'posts' => $posts,
+            'stats' => [
+                'total' => Post::count(),
+                'published' => Post::where('is_active', true)->count(),
+                'hidden' => Post::where('is_active', false)->count(),
+                'categories' => Category::count(),
+            ],
+        ]);
     }
 
     /**

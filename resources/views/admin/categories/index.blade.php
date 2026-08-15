@@ -7,7 +7,15 @@
     <div class="grid gap-6 lg:grid-cols-3">
         {{-- Formulario crear --}}
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-base font-semibold text-slate-800">Nueva categoría</h2>
+            <div class="mb-4 flex items-center gap-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                </span>
+                <div>
+                    <h2 class="text-base font-semibold text-slate-800">Nueva categoría</h2>
+                    <p class="text-xs text-slate-400">Agrupa tus posts por tema.</p>
+                </div>
+            </div>
             <form action="{{ route('admin.categories.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <div>
@@ -88,8 +96,14 @@
                             @endif
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-10 text-center text-slate-500">
-                                    No hay categorías registradas.
+                                <td colspan="4" class="px-4 py-14">
+                                    <div class="flex flex-col items-center gap-2 text-center">
+                                        <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+                                            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                                        </span>
+                                        <p class="font-semibold text-slate-600">No hay categorías</p>
+                                        <p class="text-sm text-slate-400">Crea la primera categoría con el formulario de la izquierda.</p>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse
