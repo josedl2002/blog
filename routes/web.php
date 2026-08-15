@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('home');
 Route::view('/quienes-somos', 'quienes-somos')->name('quienes-somos');
 
-Route::view('/blog', 'blog')->name('blog');
+Route::get('/blog', [PostController::class, 'index'])->name('blog');
+Route::get('/blog/{slug}', [PostController::class, 'show'])->name('blog.show');
 Route::view('/donar', 'donaciones')->name('donar');
 Route::view('/contacto', 'contacto')->name('contacto');
 
