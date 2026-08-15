@@ -4,6 +4,8 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Inicializar carrusel de hero - flechas y puntos
     initHeroCarousel();
+    // Inicializar paginación y filtro reactivos del blog
+    initReactiveBlog();
 });
 
 function initHeroCarousel() {
@@ -80,4 +82,76 @@ function initHeroCarousel() {
     // Inicializar mostrando el primer slide
     showSlide(0);
     startAuto();
+}
+
+// Paginación y filtro reactivos del blog (sin recargar la página)
+function initReactiveBlog() {
+    const container = document.getElementById('blog-posts');
+    if (!container) return;
+
+    let isLoading = false;
+
+    // Delegación de eventos: funciona también tras reemplazar el contenido
+    container.addEventListener('click', function(event) {
+        const link = event.target.closest('.pagination a, .category-pill');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        if (!href) return;
+
+        // Solo enlaces del mismo origen (absolutos o relativos)
+        const url = new URL(href, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        if (isLoading) return;
+
+        loadBlog(url.href);
+    });
+
+    // Navegación con botones atrás/adelante del navegador
+    window.addEventListener('popstate', function() {
+        loadBlog(window.location.href, { replace: true });
+    });
+
+    function loadBlog(url, options) {
+        isLoading = true;
+        container.setAttribute('aria-busy', 'true');
+
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'text/html'
+            }
+        })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Error al cargar');
+                return response.text();
+            })
+            .then(function(html) {
+                container.innerHTML = html;
+                if (options && options.replace) {
+                    window.history.replaceState({}, '', url);
+                } else {
+                    window.history.pushState({}, '', url);
+                }
+                scrollToTop();
+            })
+            .catch(function() {
+                // Fallback: navegación normal
+                window.location.href = url;
+            })
+            .finally(function() {
+                isLoading = false;
+                container.removeAttribute('aria-busy');
+            });
+    }
+
+    function scrollToTop() {
+        const rect = container.getBoundingClientRect();
+        window.scrollTo({
+            top: window.scrollY + rect.top - 16,
+            behavior: 'smooth'
+        });
+    }
 }
