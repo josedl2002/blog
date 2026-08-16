@@ -138,7 +138,10 @@
                 <a href="{{ url('/') }}" class="btn-primary">Volver al inicio</a>
             </div>
 
-            
+            <a href="{{ url('/blog') }}" class="error-secondary error-item">
+                Ir al blog
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
         </main>
     </body>
 </html>

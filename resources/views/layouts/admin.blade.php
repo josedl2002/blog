@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>@yield('title', 'Administración') — Fundación Pies Descalzos</title>
         @vite(['resources/css/app.css', 'resources/js/admin.js'])
     </head>
@@ -86,5 +87,7 @@
                 </main>
             </div>
         </div>
+
+        <div id="admin-toasts" class="admin-toasts" aria-live="polite" aria-atomic="true"></div>
     </body>
 </html>

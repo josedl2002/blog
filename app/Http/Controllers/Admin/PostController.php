@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\PostImage;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
@@ -17,23 +19,13 @@ class PostController extends Controller
      */
     public function index(Request $request)
     {
-        $posts = Post::with('category')
-            ->when($request->query('search'), function ($query, $search) {
-                $query->where('title', 'like', "%{$search}%");
-            })
-            ->latest('published_at')
-            ->paginate(10)
-            ->withQueryString();
+        $data = $this->listingData($this->filteredPosts($request), $request);
 
-        return view('admin.posts.index', [
-            'posts' => $posts,
-            'stats' => [
-                'total' => Post::count(),
-                'published' => Post::where('is_active', true)->count(),
-                'hidden' => Post::where('is_active', false)->count(),
-                'categories' => Category::count(),
-            ],
-        ]);
+        if ($request->ajax()) {
+            return view('admin.posts.partials.listing', $data);
+        }
+
+        return view('admin.posts.index', $data);
     }
 
     /**
@@ -123,7 +115,7 @@ class PostController extends Controller
     /**
      * Remove the specified post from storage.
      */
-    public function destroy(Post $post)
+    public function destroy(Request $request, Post $post)
     {
         $this->deleteFile($post->cover_image);
         $this->deleteFile($post->video_path);
@@ -134,6 +126,10 @@ class PostController extends Controller
 
         $post->delete();
 
+        if ($request->ajax()) {
+            return $this->listingResponse($request, 'Post eliminado correctamente.');
+        }
+
         return redirect()->route('admin.posts.index')
             ->with('success', 'Post eliminado correctamente.');
     }
@@ -141,13 +137,75 @@ class PostController extends Controller
     /**
      * Toggle the active status of the specified post.
      */
-    public function toggleActive(Post $post)
+    public function toggleActive(Request $request, Post $post)
     {
         $post->update(['is_active' => ! $post->is_active]);
 
-        return back()->with('success', $post->is_active
+        $flash = $post->is_active
             ? 'Post activado correctamente.'
-            : 'Post ocultado correctamente.');
+            : 'Post ocultado correctamente.';
+
+        if ($request->ajax()) {
+            return $this->listingResponse($request, $flash);
+        }
+
+        return back()->with('success', $flash);
+    }
+
+    /**
+     * Build the paginated post query from the current request filters.
+     */
+    protected function filteredPosts(Request $request): LengthAwarePaginator
+    {
+        return Post::with('category')
+            ->when($request->query('search'), function ($query, $search) {
+                $query->where('title', 'like', "%{$search}%");
+            })
+            ->when($request->query('categoria'), function ($query, $slug) {
+                $query->whereHas('category', function ($category) use ($slug) {
+                    $category->where('slug', $slug);
+                });
+            })
+            ->when($request->query('estado') === 'published', fn ($query) => $query->where('is_active', true))
+            ->when($request->query('estado') === 'hidden', fn ($query) => $query->where('is_active', false))
+            ->latest('published_at')
+            ->paginate(10)
+            ->withQueryString();
+    }
+
+    /**
+     * Build the shared data array for the posts listing.
+     *
+     * @return array<string, mixed>
+     */
+    protected function listingData(LengthAwarePaginator $posts, Request $request): array
+    {
+        return [
+            'posts' => $posts,
+            'stats' => [
+                'total' => Post::count(),
+                'published' => Post::where('is_active', true)->count(),
+                'hidden' => Post::where('is_active', false)->count(),
+                'categories' => Category::count(),
+            ],
+            'categories' => Category::orderBy('name')->get(),
+            'estado' => $request->query('estado'),
+        ];
+    }
+
+    /**
+     * Return the listing fragment plus a flash message for AJAX mutations.
+     */
+    protected function listingResponse(Request $request, string $flash): JsonResponse
+    {
+        $posts = $this->filteredPosts($request);
+
+        return response()->json([
+            'flash' => $flash,
+            'html' => view('admin.posts.partials.listing', $this->listingData($posts, $request))->render(),
+            'current_page' => $posts->currentPage(),
+            'last_page' => $posts->lastPage(),
+        ]);
     }
 
     /**

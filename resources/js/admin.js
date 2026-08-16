@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initExcerptCounter();
     initSlugPreview();
     initAlerts();
+    initAdminPosts();
 });
 
 // Previsualización en vivo de la imagen de portada
@@ -119,4 +120,216 @@ function initAlerts() {
             if (alert.isConnected) alert.remove();
         }, 5000);
     });
+}
+
+// Listado de posts reactivo (sin recargar la página)
+function initAdminPosts() {
+    const container = document.getElementById('posts-listing');
+    if (!container) return;
+
+    // Delegación en document: sobrevive a los re-render del listado
+    document.addEventListener('submit', function (event) {
+        const form = event.target.closest('.js-admin-filter');
+        if (form) {
+            event.preventDefault();
+            applyFilter(form);
+            return;
+        }
+
+        const mutation = event.target.closest('.js-admin-toggle, .js-admin-delete');
+        if (mutation) {
+            event.preventDefault();
+            handleMutation(mutation);
+        }
+    });
+
+    document.addEventListener('change', function (event) {
+        const select = event.target.closest('.js-admin-auto-apply');
+        if (!select) return;
+
+        const form = select.closest('.js-admin-filter');
+        if (!form) return;
+
+        if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+        } else {
+            applyFilter(form);
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('#posts-listing .pagination-wrapper a');
+        if (!link) return;
+
+        const url = new URL(link.getAttribute('href'), window.location.origin);
+        if (url.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        loadListing(url.href, { replace: true });
+    });
+
+    window.addEventListener('popstate', function () {
+        loadListing(window.location.href, { replace: true });
+    });
+
+    function applyFilter(form) {
+        const url = new URL(form.action || window.location.href);
+
+        new FormData(form).forEach(function (value, key) {
+            if (value) {
+                url.searchParams.set(key, value);
+            } else {
+                url.searchParams.delete(key);
+            }
+        });
+
+        url.searchParams.delete('page');
+        loadListing(url.href, { push: true });
+    }
+
+    function handleMutation(form) {
+        if (form.classList.contains('js-admin-delete')) {
+            const button = form.querySelector('[data-confirm]');
+            const message = button
+                ? button.dataset.confirm
+                : '¿Eliminar este elemento? Esta acción no se puede deshacer.';
+            if (!window.confirm(message)) return;
+        }
+
+        const url = new URL(form.action);
+        new URL(window.location.href).searchParams.forEach(function (value, key) {
+            if (!url.searchParams.has(key)) {
+                url.searchParams.set(key, value);
+            }
+        });
+
+        const button = form.querySelector('button[type="submit"]');
+        const originalHtml = button ? button.innerHTML : '';
+        const originalDisabled = button ? button.disabled : false;
+        if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+        setLoading(true);
+
+        fetch(url.href, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+            },
+            body: new FormData(form),
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error('Error de servidor');
+                return response.json();
+            })
+            .then(function (data) {
+                showToast(data.flash || 'Cambios guardados.', 'success');
+                swapListing(data.html);
+
+                if (data.current_page && data.last_page && data.current_page > data.last_page) {
+                    const urlWithoutPage = new URL(window.location.href);
+                    urlWithoutPage.searchParams.delete('page');
+                    window.history.replaceState({}, '', urlWithoutPage.href);
+                    loadListing(urlWithoutPage.href, { replace: true });
+                }
+            })
+            .catch(function () {
+                showToast('No se pudo completar la acción. Recarga la página.', 'error');
+            })
+            .finally(function () {
+                setLoading(false);
+                if (button) {
+                    button.disabled = originalDisabled;
+                    button.removeAttribute('aria-busy');
+                    button.innerHTML = originalHtml;
+                }
+            });
+    }
+
+    function loadListing(url, options) {
+        setLoading(true);
+
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'text/html',
+            },
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error('Error de servidor');
+                return response.text();
+            })
+            .then(function (html) {
+                swapListing(html);
+                if (options && options.replace) {
+                    window.history.replaceState({}, '', url);
+                } else {
+                    window.history.pushState({}, '', url);
+                }
+            })
+            .catch(function () {
+                window.location.href = url;
+            })
+            .finally(function () {
+                setLoading(false);
+            });
+    }
+
+    function setLoading(loading) {
+        container.classList.toggle('is-loading', loading);
+        container.setAttribute('aria-busy', loading ? 'true' : 'false');
+    }
+
+    function swapListing(html) {
+        container.innerHTML = html;
+        container.removeAttribute('aria-busy');
+        initAlerts();
+
+        const heading = container.querySelector('#posts-listing-heading');
+        if (heading) heading.focus();
+    }
+}
+
+// Toasts del panel (evitan el layout shift de las alertas inline)
+function showToast(message, type) {
+    const region = document.getElementById('admin-toasts');
+    if (!region) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'admin-toast' + (type === 'error' ? ' admin-toast--error' : ' admin-toast--success');
+    toast.setAttribute('role', 'status');
+
+    const text = document.createElement('span');
+    text.textContent = message;
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'admin-toast-close';
+    close.setAttribute('aria-label', 'Cerrar notificación');
+    close.innerHTML = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+    close.addEventListener('click', function () {
+        removeToast(toast);
+    });
+
+    toast.appendChild(text);
+    toast.appendChild(close);
+
+    region.appendChild(toast);
+    setTimeout(function () {
+        removeToast(toast);
+    }, 4000);
+}
+
+function removeToast(toast) {
+    if (!toast.isConnected) return;
+
+    toast.classList.add('is-leaving');
+    toast.addEventListener('animationend', function () {
+        toast.remove();
+    }, { once: true });
+
+    setTimeout(function () {
+        if (toast.isConnected) toast.remove();
+    }, 250);
 }
