@@ -16,6 +16,19 @@
         </div>
     </section>
 
+    {{-- Dónde estamos ubicados --}}
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header text-center" style="margin-left:auto;margin-right:auto">
+                <h2 class="section-title">¿Dónde estamos ubicados?</h2>
+            </div>
+            <p class="text-text-muted leading-relaxed mb-4">
+                Puedes encontrarnos en Colombia, Valle del Cauca, Buenaventura, Calle 2.
+            </p>
+            <div id="map" class="h-[420px] w-full overflow-hidden rounded-2xl border border-[#10B981]/15"></div>
+        </div>
+    </section>
+
     {{-- Misión y Visión --}}
     <section class="section-padding">
         <div class="container">
