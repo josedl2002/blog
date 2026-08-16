@@ -64,6 +64,113 @@
         </div>
     </section>
 
+    {{-- Contexto de la fundación --}}
+    <section class="bg-muted section-padding">
+        <div class="container">
+            <div class="max-w-3xl mx-auto">
+                <div class="mission-card">
+                    <h3 class="mission-title">Nuestro contexto</h3>
+                    <p class="text-text-muted leading-relaxed">
+                        Nuestra fundación nació de un centro de restauración con un enfoque social y espiritual, atendiendo a cerca de 1000 beneficiarios de todas las edades, desde nuestra sede principal y una subsede en un barrio vulnerable de la comunidad.
+                    </p>
+                    <p class="text-text-muted leading-relaxed mb-0">
+                        A través del arte, la música, la nutrición y el acompañamiento integral, trabajamos por la construcción de paz y el desarrollo comunitario de las familias más necesitadas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Nuestros Programas --}}
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header" style="margin-left:auto;margin-right:auto">
+                <p class="section-kicker">Qué hacemos</p>
+                <h2 class="section-title">Nuestros Programas</h2>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Alcance / "Vamos Tura"</h3>
+                        <p class="news-excerpt">Trabajo de calle con habitantes de calle: rescate, acompañamiento y alimentación, respondiendo al consumo de drogas, la pobreza y el maltrato infantil e intrafamiliar.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Club JOPE</h3>
+                        <p class="news-excerpt">Programa para adolescentes de 12 a 18 años, enfocado en la evangelización a través de la danza, el baile urbano y el teatro. Ha crecido de 50 a 150 jóvenes.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Baile Urbano</h3>
+                        <p class="news-excerpt">Formación en arte, música y baile urbano cristiano para 50 jóvenes, como herramienta de construcción de paz y expresión comunitaria.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Escuela de Música "Adorando como en el Cielo"</h3>
+                        <p class="news-excerpt">Enseñanza de instrumentos y canto, con práctica en los servicios de la iglesia.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Los Timoteos</h3>
+                        <p class="news-excerpt">Trabajo con niños como puente entre las familias y la fundación: apoyo en alimentación, vestido, medicamentos, atención médica y académica.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Conversatorios a madres</h3>
+                        <p class="news-excerpt">Espacios de orientación sobre crianza y manejo de desafíos familiares.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Comedor Comunitario "GOSEN"</h3>
+                        <p class="news-excerpt">Nutrición para niños (0-17 años), adultos mayores y habitantes de calle en los estratos 0 y 1 de varias comunas de la ciudad.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Orquesta Sinfónica Juvenil e Infantil</h3>
+                        <p class="news-excerpt">Proyecto en proyección para canalizar el talento musical de niños y jóvenes con instrumentos de viento, cuerda y percusión, con enfoque en construcción de paz.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Un Regalo de Navidad</h3>
+                        <p class="news-excerpt">Campaña navideña de donación de ropa, juguetes y calzado a niños de sectores vulnerables.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Adoración Pública</h3>
+                        <p class="news-excerpt">Evento anual con expresiones artísticas y de fe orientadas a la reconciliación y la paz del territorio.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    {{-- Otras líneas de trabajo --}}
+    <section class="bg-muted section-padding">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-kicker">Más allá de los programas</p>
+                <h2 class="section-title">Otras líneas de trabajo</h2>
+            </div>
+            <div class="space-y-3" style="display:flex;flex-wrap:wrap;gap:0.5rem">
+                <span class="pill">Apoyo a mujeres en situación de abandono</span>
+                <span class="pill">Talleres de emprendimiento</span>
+                <span class="pill">Convenios con entidades de recreación</span>
+                <span class="pill">Alianzas con la Armada (Batallón Fluvial)</span>
+                <span class="pill">Escuelas de patinaje</span>
+                <span class="pill">Escuelas de natación</span>
+            </div>
+        </div>
+    </section>
+
     {{-- Historia Destacada --}}
     <section class="section-padding">
         <div class="container">
@@ -83,8 +190,8 @@
                 </div>
                 <figure class="historias-media">
                     <img width="800" height="600" 
-                         src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" 
-                         alt="Comunidad educativa beneficiada por el programa"
+                         src="{{ asset('IMG/foto-fundacion.jpeg') }}" 
+                         alt="Comunidad beneficiada por el programa"
                          loading="lazy">
                     <figcaption class="stat-chip">+280,000 beneficiarios</figcaption>
                 </figure>

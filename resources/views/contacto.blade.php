@@ -26,7 +26,7 @@
                     <div class="grid gap-3">
                         <input type="email" name="email" placeholder="Tu correo electrónico" required 
                                class="form-input">
-                        <button type="submit" class="btn btn-primary w-full">
+                        <button type="submit" class="btn btn-accent w-full">
                             Suscribirme
                         </button>
                     </div>

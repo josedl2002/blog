@@ -27,17 +27,17 @@
                         <!-- Slides -->
                         <div class="hero-carousel-slides">
                             <div class="hero-carousel-slide">
-                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800&auto=format&fit=crop" 
+                                <img src="{{ asset('IMG/jovenes-2022.jpg') }}" 
                                      alt="Proyecto educativo en Colombia" 
                                      class="hero-image-img">
                             </div>
                             <div class="hero-carousel-slide">
-                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" 
+                                <img src="{{ asset('IMG/foto-fundacion.jpeg') }}" 
                                      alt="Voluntariado comunitario" 
                                      class="hero-image-img">
                             </div>
                             <div class="hero-carousel-slide">
-                                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop" 
+                                <img src="{{ asset('IMG/kits-escolares.jpeg') }}" 
                                      alt="Alimentación escolar" 
                                      class="hero-image-img">
                             </div>
@@ -74,7 +74,7 @@
             </div>
             <div class="news-grid">
                 <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=400&auto=format&fit=crop" 
+                    <img src="{{ asset('IMG/kits-escolares.jpeg') }}" 
                          alt="Nuevo colegio" 
                          class="news-image">
                     <div class="news-body">
@@ -89,7 +89,7 @@
                 </article>
 
                 <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=400&auto=format&fit=crop" 
+                    <img src="{{ asset('IMG/jovenes-2022.jpg') }}" 
                          alt="Voluntariado" 
                          class="news-image">
                     <div class="news-body">
@@ -104,7 +104,7 @@
                 </article>
 
                 <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=400&auto=format&fit=crop" 
+                    <img src="{{ asset('IMG/foto-general.jpg') }}" 
                          alt="Alimentación" 
                          class="news-image">
                     <div class="news-body">

@@ -12,17 +12,10 @@
     <body>
         <header class="site-header">
             <nav class="navbar container" aria-label="Navegación principal">
-                <a href="{{ route('home') }}" class="brand" aria-label="Fundación Pies Descalzos — inicio">
-                    <span class="brand-mark" aria-hidden="true">
-                        <svg viewBox="0 0 40 40" width="40" height="40">
-                            <circle cx="20" cy="20" r="18" fill="#2E7D32"/>
-                            <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#1565C0"/>
-                        </svg>
-                    </span>
-                    <span class="brand-text">
-                        <strong>Pies Descalzos</strong>
-                        <small>Fundación</small>
-                    </span>
+<a href="{{ route('home') }}" class="brand" aria-label="Fundación Pies Descalzos — inicio">
+                    <img src="{{ asset('logo/logo-principal.png') }}"
+                         alt="Fundación Pies Descalzos"
+                         class="brand-logo">
                 </a>
 
                 <div class="site-menu" id="siteMenu">
@@ -56,7 +49,7 @@
                             @csrf
                             <div class="newsletter-row">
                                 <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
-                                <button type="submit" class="btn btn-primary">Suscribirme</button>
+                                <button type="submit" class="btn btn-accent">Suscribirme</button>
                             </div>
                             <label class="checkbox-consent">
                                 <input type="checkbox" required>
@@ -65,36 +58,42 @@
                         </form>
                     </div>
                 </div>
-
-                <div class="footer-columns">
+ <div class="footer-columns">
+                    <div class="footer-col footer-col--brand">
+                        <img src="{{ asset('logo/logo-invertido.jpg') }}"
+                             alt="Fundación Pies Descalzos"
+                             class="footer-logo">
+                    </div>
+                    {{-- Qué hacemos, Formas de ayudar y Quiénes somos (ocultas temporalmente)
                     <div class="footer-col">
                         <h3>Qué hacemos</h3>
                         <ul>
-                            <li><a href="#">Educación</a></li>
-                            <li><a href="#">Nutrición</a></li>
-                            <li><a href="#">Proyectos comunitarios</a></li>
-                            <li><a href="#">Impacto</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Educación</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Nutrición</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Proyectos comunitarios</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Impacto</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
                         <h3>Formas de ayudar</h3>
                         <ul>
                             <li><a href="{{ route('donar') }}">Donación regular</a></li>
-                            <li><a href="#">Voluntariado</a></li>
-                            <li><a href="#">Alianzas</a></li>
-                            <li><a href="#">Padrino empresarial</a></li>
+                            <li><a href="{{ route('contacto') }}">Voluntariado</a></li>
+                            <li><a href="{{ route('contacto') }}">Alianzas</a></li>
+                            <li><a href="{{ route('donar') }}">Padrino empresarial</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
                         <h3>Quiénes somos</h3>
                         <ul>
-                            <li><a href="#">Misión</a></li>
-                            <li><a href="#">Nuestra historia</a></li>
-                            <li><a href="#">Equipo</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Contacto</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Misión</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Nuestra historia</a></li>
+                            <li><a href="{{ route('quienes-somos') }}">Equipo</a></li>
+                            <li><a href="{{ route('blog') }}">Blog</a></li>
+                            <li><a href="{{ route('contacto') }}">Contacto</a></li>
                         </ul>
                     </div>
+                    --}}
                 </div>
 
                 <div class="footer-bottom">
