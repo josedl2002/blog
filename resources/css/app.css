@@ -7,3 +7,108 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* --- Estado de carga del listado de posts --- */
+#posts-listing.is-loading {
+    position: relative;
+    min-height: 300px;
+}
+
+#posts-listing.is-loading .posts-listing-body,
+#posts-listing.is-loading .posts-listing-pagination {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+#posts-listing.is-loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: -1.125rem 0 0 -1.125rem;
+    border: 3px solid rgba(16, 185, 129, 0.2);
+    border-top-color: #10b981;
+    border-radius: 9999px;
+    animation: admin-spin 0.7s linear infinite;
+    z-index: 2;
+}
+
+#posts-listing.is-loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 250, 252, 0.6);
+    z-index: 1;
+}
+
+@keyframes admin-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Toasts --- */
+.admin-toasts {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    width: min(22rem, calc(100vw - 2.5rem));
+}
+
+.admin-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: #0f172a;
+    color: #f1f5f9;
+    font-size: 0.875rem;
+    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.25);
+    animation: admin-toast-in 0.25s ease both;
+}
+
+.admin-toast--success { border-left: 3px solid #10b981; }
+.admin-toast--error { border-left: 3px solid #ef4444; }
+
+.admin-toast.is-leaving { animation: admin-toast-out 0.2s ease both; }
+
+.admin-toast-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 0;
+    border-radius: 0.375rem;
+    transition: color 0.2s ease;
+}
+.admin-toast-close:hover { color: #fff; }
+.admin-toast-close:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
+@keyframes admin-toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes admin-toast-out {
+    to { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #posts-listing.is-loading::before,
+    .admin-toast,
+    .admin-toast.is-leaving {
+        animation: none;
+    }
+}

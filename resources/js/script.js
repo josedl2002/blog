@@ -115,7 +115,7 @@ function initReactiveBlog() {
 
     // Delegación de eventos: funciona también tras reemplazar el contenido
     container.addEventListener('click', function(event) {
-        const link = event.target.closest('.pagination a, .category-pill');
+        const link = event.target.closest('.pagination-wrapper a, .category-pill');
         if (!link) return;
 
         const href = link.getAttribute('href');
@@ -138,6 +138,7 @@ function initReactiveBlog() {
 
     function loadBlog(url, options) {
         isLoading = true;
+        container.classList.add('is-loading');
         container.setAttribute('aria-busy', 'true');
 
         fetch(url, {
@@ -157,7 +158,6 @@ function initReactiveBlog() {
                 } else {
                     window.history.pushState({}, '', url);
                 }
-                scrollToTop();
             })
             .catch(function() {
                 // Fallback: navegación normal
@@ -165,15 +165,8 @@ function initReactiveBlog() {
             })
             .finally(function() {
                 isLoading = false;
+                container.classList.remove('is-loading');
                 container.removeAttribute('aria-busy');
             });
-    }
-
-    function scrollToTop() {
-        const rect = container.getBoundingClientRect();
-        window.scrollTo({
-            top: window.scrollY + rect.top - 16,
-            behavior: 'smooth'
-        });
     }
 }

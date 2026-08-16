@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class AdminPostControllerTest extends TestCase
@@ -124,5 +125,84 @@ class AdminPostControllerTest extends TestCase
         ]);
 
         $this->get(route('blog'))->assertSee('Activo')->assertDontSee('Oculto');
+    }
+
+    public function test_ajax_index_returns_only_the_listing_partial(): void
+    {
+        $category = Category::create(['name' => 'Noticias', 'slug' => 'noticias']);
+        $this->makePost($category, 'Post ajax');
+
+        $response = $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->get(route('admin.posts.index'));
+
+        $response->assertOk();
+        $content = $response->getContent();
+
+        $this->assertStringNotContainsString('<html', $content);
+        $this->assertStringContainsString('id="posts-listing"', $content);
+        $this->assertStringContainsString('js-admin-toggle', $content);
+        $this->assertStringContainsString('Post ajax', $content);
+    }
+
+    public function test_admin_can_filter_posts_by_category_and_status(): void
+    {
+        $noticias = Category::create(['name' => 'Noticias', 'slug' => 'noticias']);
+        $proyectos = Category::create(['name' => 'Proyectos', 'slug' => 'proyectos']);
+
+        $this->makePost($noticias, 'Noticia activa', true);
+        $this->makePost($noticias, 'Noticia oculta', false);
+        $this->makePost($proyectos, 'Proyecto activo', true);
+        $this->makePost($proyectos, 'Proyecto oculto', false);
+
+        $response = $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->get(route('admin.posts.index', ['categoria' => $proyectos->slug, 'estado' => 'published']));
+
+        $response->assertOk();
+        $response->assertSee('Proyecto activo');
+        $response->assertDontSee('Proyecto oculto');
+        $response->assertDontSee('Noticia activa');
+        $response->assertDontSee('Noticia oculta');
+    }
+
+    public function test_ajax_toggle_returns_json_and_flips_status(): void
+    {
+        $category = Category::create(['name' => 'Noticias', 'slug' => 'noticias']);
+        $post = $this->makePost($category, 'Post a alternar', true);
+
+        $response = $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->post(route('admin.posts.toggle', $post));
+
+        $response->assertOk();
+        $response->assertJsonStructure(['flash', 'html', 'current_page', 'last_page']);
+        $this->assertFalse($post->fresh()->is_active);
+        $this->assertStringContainsString('Activar', $response->json('html'));
+    }
+
+    public function test_ajax_delete_returns_json_and_removes_the_post(): void
+    {
+        $category = Category::create(['name' => 'Noticias', 'slug' => 'noticias']);
+        $post = $this->makePost($category, 'Post a borrar por ajax', true);
+
+        $response = $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->delete(route('admin.posts.destroy', $post));
+
+        $response->assertOk();
+        $response->assertJsonStructure(['flash', 'html', 'current_page', 'last_page']);
+        $this->assertNull($post->fresh());
+        $this->assertStringNotContainsString('Post a borrar por ajax', $response->json('html'));
+    }
+
+    private function makePost(Category $category, string $title, bool $active = true): Post
+    {
+        return Post::create([
+            'category_id' => $category->id,
+            'title' => $title,
+            'slug' => Str::slug($title),
+            'excerpt' => 'Un extracto',
+            'content' => '<p>Contenido</p>',
+            'cover_image' => 'uploads/posts/test.jpg',
+            'is_active' => $active,
+            'published_at' => now(),
+        ]);
     }
 }
