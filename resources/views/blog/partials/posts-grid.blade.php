@@ -29,14 +29,14 @@
 @if ($posts->count())
     <div class="news-grid">
         @foreach ($posts as $post)
-            <article class="news-card">
+            <article class="news-card essential-card">
                 <figure class="news-media">
                     <img src="{{ $post->coverImageUrl() }}"
                          alt="{{ $post->title }}"
                          loading="lazy"
                          class="news-image">
                     @if ($post->category)
-                        <span class="news-category-chip">{{ $post->category->name }}</span>
+                        <span class="news-category-chip badge-pill">{{ $post->category->name }}</span>
                     @endif
                 </figure>
                 <div class="news-body">

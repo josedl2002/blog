@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contacto — Fundación Pies Descalzos')
+@section('title', 'Contacto — Fundación Getsemaní')
 
 @section('content')
     {{-- Hero del Contacto --}}

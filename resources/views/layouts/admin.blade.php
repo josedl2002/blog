@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>@yield('title', 'Administración') — Fundación Pies Descalzos</title>
+        <title>@yield('title', 'Administración') — Fundación Getsemaní</title>
         @vite(['resources/css/app.css', 'resources/js/admin.js'])
     </head>
     <body class="bg-slate-100 text-slate-900 antialiased">
@@ -17,7 +17,7 @@
                         <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#1565C0"/>
                     </svg>
                     <div class="leading-tight">
-                        <strong class="block text-sm text-white">Pies Descalzos</strong>
+                        <strong class="block text-sm text-white">Getsemaní</strong>
                         <small class="text-xs text-slate-400">Panel de administración</small>
                     </div>
                 </div>

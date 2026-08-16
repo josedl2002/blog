@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Blog — Fundación Pies Descalzos')
+@section('title', 'Blog — Fundación Getsemaní')
 
 @section('content')
     {{-- Hero Section - 2 Columnas con Carrusel --}}

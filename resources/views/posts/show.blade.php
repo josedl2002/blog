@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $post->title.' — Fundación Pies Descalzos')
+@section('title', $post->title.' — Fundación Getsemaní')
 
 @section('content')
     {{-- Hero del Post --}}

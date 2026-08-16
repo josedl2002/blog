@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Cómo donar — Fundación Pies Descalzos')
+@section('title', 'Cómo donar — Fundación Getsemaní')
 
 @section('content')
     {{-- Hero de Donaciones --}}
@@ -28,7 +28,7 @@
                         <li><strong>Bancolombia</strong></li>
                         <li>Cuenta Ahorros</li>
                         <li class="bank-account">#209-658065-20</li>
-                        <li>Fundación Pies Descalzos</li>
+                        <li>Fundación Getsemaní</li>
                         <li>NIT 802016680</li>
                     </ul>
                 </div>

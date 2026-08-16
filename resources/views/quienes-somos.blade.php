@@ -1,17 +1,50 @@
 @extends('layouts.app')
 
-@section('title', 'Quiénes Somos — Fundación Pies Descalzos')
+@section('title', 'Quiénes Somos — Fundación Getsemaní')
 
 @section('content')
-    {{-- Hero Secundario --}}
-    <section class="hero-section">
+    {{-- Sección principal: Nosotros --}}
+    <section id="about" class="about-section">
         <div class="container">
-            <div class="max-w-2xl mx-auto text-center">
-                <p class="section-kicker">Nuestra fundación</p>
-                <h2 class="text-primary mb-3">Quiénes Somos</h2>
-                <p class="text-lg text-text-muted leading-relaxed">
-                    Somos una organización dedicada a la educación y el desarrollo comunitario en las comunidades más vulnerables de Colombia. Desde hace más de una década, trabajamos para garantizar acceso a una educación de calidad y proyectos de nutrición integral.
-                </p>
+            <div class="about-grid">
+                <figure class="about-media">
+                    <img src="{{ asset('IMG/foto-fundacion.jpeg') }}"
+                         alt="Comunidad beneficiada por la fundación"
+                         class="about-image"
+                         loading="lazy">
+                    <div class="about-badge">
+                        <strong>+280,000</strong>
+                        <span>beneficiarios impactados</span>
+                    </div>
+                </figure>
+
+                <div class="about-content">
+                    <span class="badge-pill">Sobre Nosotros</span>
+                    <h1>Una fundación que transforma vidas</h1>
+                    <p class="about-lead">
+                        Somos una organización dedicada a la educación y el desarrollo comunitario en las comunidades más vulnerables de Colombia. Desde hace más de una década, trabajamos para garantizar acceso a una educación de calidad y proyectos de nutrición integral.
+                    </p>
+
+                    <div class="mission-grid">
+                        <article class="essential-card">
+                            <h3 class="mission-title">Nuestra Misión</h3>
+                            <p class="text-text-muted leading-relaxed">
+                                Garantizar educación pública de calidad para la niñez colombiana, fortaleciendo proyectos pedagógicos, nutricionales y comunitarios en alianza con las familias y los territorios.
+                            </p>
+                        </article>
+                        <article class="essential-card">
+                            <h3 class="mission-title">Nuestra Visión</h3>
+                            <p class="text-text-muted leading-relaxed">
+                                Un país donde ninguna niña o niño se quede atrás y donde la educación sea el motor del desarrollo social y la construcción de paz.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="{{ route('donar') }}" class="btn btn-accent">Donar ahora</a>
+                        <a href="{{ route('blog') }}" class="btn btn-outline">Conoce nuestros programas</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -26,26 +59,6 @@
                 Puedes encontrarnos en Colombia, Valle del Cauca, Buenaventura, Calle 2.
             </p>
             <div id="map" class="h-[420px] w-full overflow-hidden rounded-2xl border border-[#10B981]/15"></div>
-        </div>
-    </section>
-
-    {{-- Misión y Visión --}}
-    <section class="section-padding">
-        <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="mission-card">
-                    <h3 class="mission-title">Nuestra Misión</h3>
-                    <p class="text-text-muted leading-relaxed">
-                        Garantizar educación pública de calidad para la niñez colombiana, fortaleciendo proyectos pedagógicos, nutricionales y comunitarios en alianza con las familias y los territorios.
-                    </p>
-                </div>
-                <div class="mission-card">
-                    <h3 class="mission-title">Nuestra Visión</h3>
-                    <p class="text-text-muted leading-relaxed">
-                        Un país donde ninguna niña o niño se quede atrás y donde la educación sea el motor del desarrollo social y la construcción de paz.
-                    </p>
-                </div>
-            </div>
         </div>
     </section>
 

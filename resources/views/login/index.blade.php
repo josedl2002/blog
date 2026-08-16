@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Iniciar sesión — Pies Descalzos')
+@section('title', 'Iniciar sesión — Getsemaní')
 
 @section('content')
 <section class="flex min-h-[calc(100vh-220px)] items-center justify-center bg-white px-6 py-12"
@@ -18,7 +18,7 @@
                 </svg>
             </span>
             <h1 class="mb-1 font-serif text-[28px] leading-tight text-[#0F172A]">Bienvenido de nuevo</h1>
-            <p class="text-sm text-[#64748B]">Inicia sesión en tu cuenta de la Fundación Pies Descalzos.</p>
+            <p class="text-sm text-[#64748B]">Inicia sesión en tu cuenta de la Fundación Getsemaní.</p>
         </div>
 
         @if ($errors->any())
