@@ -99,10 +99,46 @@
                     <p class="text-text-muted leading-relaxed">
                         Nuestra fundación nació de un centro de restauración con un enfoque social y espiritual, atendiendo a cerca de 1000 beneficiarios de todas las edades, desde nuestra sede principal y una subsede en un barrio vulnerable de la comunidad.
                     </p>
-                    <p class="text-text-muted leading-relaxed mb-0">
+                    <p class="text-text-muted leading-relaxed">
+                        Promovemos el desarrollo social y la beneficencia para toda la población en todas las edades, transformando vidas mediante programas especializados, talleres vivenciales y capacitación en autoconocimiento para dejar un legado espiritual en cada familia.
+                    </p>
+                    <p class="text-text-muted leading-relaxed">
                         A través del arte, la música, la nutrición y el acompañamiento integral, trabajamos por la construcción de paz y el desarrollo comunitario de las familias más necesitadas.
                     </p>
+                    <p class="text-text-muted leading-relaxed mb-0">
+                        Atendemos a familias altamente vulnerables con barreras para acceder a derechos fundamentales como la alimentación, la salud, la educación y la vivienda, mayoritariamente hogares disfuncionales o con ausencia parental.
+                    </p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Nuestra Vulnerabilidad --}}
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header" style="margin-left:auto;margin-right:auto">
+                <p class="section-kicker">Por qué lo hacemos</p>
+                <h2 class="section-title">Nuestra Vulnerabilidad</h2>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Inseguridad Alimentaria</h3>
+                        <p class="news-excerpt">Desnutrición que afecta la salud, el desarrollo y el rendimiento escolar; familias que no alcanzan las tres comidas diarias.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Abandono en la Vejez</h3>
+                        <p class="news-excerpt">Adultos mayores afectados por la falta de alimentos, deterioro físico y abandono, quedando al cuidado de vecinos o amigos.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title font-semibold">Falta de Oportunidades Juveniles</h3>
+                        <p class="news-excerpt">Escasez de alternativas artísticas, deportivas y cognitivas que empuja a los jóvenes hacia bandas delincuenciales.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

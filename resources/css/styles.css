@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   /* Paleta 60-30-10 derivada del logo de la fundación */
@@ -31,6 +31,7 @@
   /* Tipografía */
   --font-title: 'Playfair Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
 
   /* Estilos de UI - suaves y accesibles */
   --radius-sm: 8px;
@@ -948,35 +949,125 @@ p { line-height: 1.8; margin-bottom: 1rem; }
   padding: 1rem;
 }
 
-/* Vista Cómo donar: métodos */
-.methods-section {
-  padding-top: var(--spacing-section);
-  padding-bottom: var(--spacing-section);
+/* Apartado Regala - Flyer de donaciones */
+.regala-flyer {
+  background: linear-gradient(135deg, #22c1c3 0%, #0072ff 100%);
+  padding: 5rem 0 0;
 }
 
-.methods-grid {
+.regala-flyer-card {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
-.method-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-soft);
+.regala-flyer-media {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
-.method-card h4 {
+
+.regala-flyer-image {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  object-fit: cover;
+  display: block;
+}
+
+.regala-flyer-content {
+  color: #fff;
+}
+
+.regala-flyer-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+}
+
+.regala-hand {
+  font-family: var(--font-hand);
+  font-size: clamp(3rem, 6vw, 4rem);
+  line-height: 1;
+  color: #fff;
+}
+
+.regala-accent {
   font-family: var(--font-title);
-  font-size: 1.125rem;
-  color: var(--color-text);
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #FFEB3B;
 }
-.method-card p {
+
+.regala-flyer-desc {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 1.75rem;
+  max-width: 440px;
+}
+
+.regala-flyer-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.regala-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.regala-field--full {
+  grid-column: 1 / -1;
+}
+
+.regala-field-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FFEB3B;
+}
+
+.regala-field-value {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.regala-flyer-cta {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.2;
+  color: #fff;
+  margin: 0;
+}
+
+/* Franja inferior estática */
+.regala-flyer-strip {
+  background: #FFF59D;
+  margin-top: 4rem;
+  padding: 1rem 0;
+}
+
+.regala-flyer-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
   font-size: 0.9375rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0;
+  font-weight: 600;
+  color: #37474F;
 }
 
 /* ---------- Formularios ---------- */
@@ -1372,6 +1463,7 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 
 @media (max-width: 640px) {
   .mission-grid { grid-template-columns: 1fr; }
+  .regala-flyer-fields { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
@@ -1382,6 +1474,8 @@ p { line-height: 1.8; margin-bottom: 1rem; }
   
   .hero-image { max-height: 300px; }
   .news-grid { gap: 1.25rem; }
+  .regala-flyer-card { grid-template-columns: 1fr; gap: 2rem; }
+  .regala-flyer-image { min-height: 280px; }
 }
 
 @media (max-width: 767px) {
