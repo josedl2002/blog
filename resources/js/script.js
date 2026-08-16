@@ -4,10 +4,15 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Inicializar carrusel de hero - flechas y puntos
     initHeroCarousel();
-    // Inicializar paginación y filtro reactivos del blog
-    initReactiveBlog();
     initPasswordToggle();
+    initLocationMap();
 });
+
+function initLocationMap() {
+    if (!document.getElementById('map')) return;
+
+    import('./location-map.js');
+}
 
 function initPasswordToggle() {
     document.querySelectorAll('[data-password-toggle]').forEach(function(button) {
