@@ -612,24 +612,16 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 .news-card {
   position: relative;
   background: var(--color-surface);
-<<<<<<< HEAD
-  border: 1px solid var(--color-border);
+border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-=======
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
->>>>>>> 1ff32e66ff10e1652c8d8fdb786b34e33b4572e4
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .news-card:hover {
-  border-color: rgba(53, 57, 148, 0.25);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-4px);
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-hover);
   border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
 }
 
 .news-media {
