@@ -24,8 +24,30 @@
                 <p class="text-text-muted mb-6">Recibe nuestras noticias e historias directamente en tu correo.</p>
                 <form class="newsletter-form" action="#" method="post">
                     <div class="grid gap-3">
+                        <input type="text" name="nombre" placeholder="Tu nombre" required 
+                               class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                        <input type="text" name="apellido" placeholder="Tu apellido" required 
+                               class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                        <input type="tel" name="telefono" placeholder="Tu número de teléfono" required 
+                               class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
                         <input type="email" name="email" placeholder="Tu correo electrónico" required 
                                class="form-input">
+
+                        <div class="w-full">
+                            <label for="toggle-empresa" class="flex items-center justify-between cursor-pointer select-none py-1.5">
+                                <span class="text-sm font-medium text-slate-700">¿Pertenece a una empresa?</span>
+                                <div class="relative inline-flex items-center">
+                                    <input type="checkbox" id="toggle-empresa" name="pertenece_empresa" value="1" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#353994]/30 rounded-full peer peer-checked:bg-[#353994] transition-colors duration-200"></div>
+                                    <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-200 peer-checked:translate-x-5 pointer-events-none"></div>
+                                </div>
+                            </label>
+                            <div id="empresa-field-container" class="hidden mt-2 transition-all duration-300">
+                                <input type="text" id="nombre_empresa" name="nombre_empresa" placeholder="Nombre de la empresa" 
+                                       class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                            </div>
+                        </div>
+
                         <button type="submit" class="btn btn-accent w-full">
                             Suscribirme
                         </button>

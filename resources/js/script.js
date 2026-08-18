@@ -6,7 +6,34 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeroCarousel();
     initPasswordToggle();
     initLocationMap();
+    initCompanyToggle();
 });
+
+function initCompanyToggle() {
+    const toggle = document.getElementById('toggle-empresa');
+    const container = document.getElementById('empresa-field-container');
+    const input = document.getElementById('nombre_empresa');
+    if (!toggle || !container) return;
+
+    function updateState() {
+        if (toggle.checked) {
+            container.classList.remove('hidden');
+            if (input) {
+                input.required = true;
+                setTimeout(() => input.focus(), 150);
+            }
+        } else {
+            container.classList.add('hidden');
+            if (input) {
+                input.required = false;
+                input.value = '';
+            }
+        }
+    }
+
+    toggle.addEventListener('change', updateState);
+    updateState();
+}
 
 function initLocationMap() {
     if (!document.getElementById('map')) return;
