@@ -15,10 +15,10 @@
                 </div>
 
                 <div class="regala-flyer-content">
-                    <h2 class="regala-flyer-title">
+                    <h1 class="regala-flyer-title">
                         <span class="regala-hand">Regala</span>
                         <span class="regala-accent">Oportunidades</span>
-                    </h2>
+                    </h1>
 
                     <p class="regala-flyer-desc">
                         Dona útiles escolares y apoya a niños que lo necesitan. Cada aporte cuenta.

@@ -124,17 +124,24 @@
                                 {{ $post->published_at?->translatedFormat('d M Y') ?? 'Sin publicar' }}
                             </td>
                             <td class="px-4 py-3">
-                                @if ($post->is_active)
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                        Publicado
-                                    </span>
-                                @else
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
-                                        Oculto
-                                    </span>
-                                @endif
+                                <div class="flex items-center gap-1.5">
+                                    @if ($post->is_active)
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                            Publicado
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                                            Oculto
+                                        </span>
+                                    @endif
+                                    @if ($post->is_featured)
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700" title="Aparece en el carrusel de la portada">
+                                            ★ Destacado
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">
@@ -144,6 +151,14 @@
                                                 title="{{ $post->is_active ? 'Ocultar del blog' : 'Activar en el blog' }}"
                                                 class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ $post->is_active ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' }}">
                                             {{ $post->is_active ? 'Ocultar' : 'Activar' }}
+                                        </button>
+                                    </form>
+                                    <form action="{{ route('admin.posts.featured', $post) }}" method="POST" class="js-admin-toggle">
+                                        @csrf
+                                        <button type="submit"
+                                                title="{{ $post->is_featured ? 'Quitar del carrusel de portada' : 'Destacar en el carrusel de portada' }}"
+                                                class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ $post->is_featured ? 'bg-cyan-100 text-cyan-700 hover:bg-cyan-200' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                                            {{ $post->is_featured ? 'Quitar destacado' : 'Destacar' }}
                                         </button>
                                     </form>
                                     <a href="{{ route('admin.posts.edit', $post) }}"

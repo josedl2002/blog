@@ -51,7 +51,6 @@ class PostController extends Controller
             ...$data,
             'cover_image' => $cover,
             'slug' => Post::uniqueSlug($data['title']),
-            'is_active' => $request->boolean('is_active'),
         ]);
 
         $this->storeGallery($request, $post);
@@ -93,7 +92,6 @@ class PostController extends Controller
 
         $post->update([
             ...$data,
-            'is_active' => $request->boolean('is_active'),
         ]);
 
         $this->storeGallery($request, $post);
@@ -144,6 +142,24 @@ class PostController extends Controller
         $flash = $post->is_active
             ? 'Post activado correctamente.'
             : 'Post ocultado correctamente.';
+
+        if ($request->ajax()) {
+            return $this->listingResponse($request, $flash);
+        }
+
+        return back()->with('success', $flash);
+    }
+
+    /**
+     * Toggle the featured (home carousel) status of the specified post.
+     */
+    public function toggleFeatured(Request $request, Post $post)
+    {
+        $post->update(['is_featured' => ! $post->is_featured]);
+
+        $flash = $post->is_featured
+            ? 'Post destacado en portada.'
+            : 'Post quitado del destacado.';
 
         if ($request->ajax()) {
             return $this->listingResponse($request, $flash);
@@ -217,6 +233,7 @@ class PostController extends Controller
     {
         $rules = [
             'title' => ['required', 'string', 'max:255'],
+            'author' => ['nullable', 'string', 'max:255'],
             'category_id' => ['required', 'exists:categories,id'],
             'excerpt' => ['required', 'string', 'max:255'],
             'content' => ['required', 'string'],
@@ -233,6 +250,7 @@ class PostController extends Controller
             // @todo subir upload_max_filesize/post_max_size en php.ini (ver PENDIENTES.md)
             'video_file' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
             'is_active' => ['nullable', 'boolean'],
+            'is_featured' => ['nullable', 'boolean'],
             'published_at' => ['nullable', 'date'],
         ];
 
@@ -241,8 +259,11 @@ class PostController extends Controller
         $data = [
             'category_id' => $validated['category_id'],
             'title' => $validated['title'],
+            'author' => $validated['author'] ?? null,
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
+            'is_active' => $request->boolean('is_active'),
+            'is_featured' => $request->boolean('is_featured'),
             'published_at' => $validated['published_at'] ?? now(),
         ];
 

@@ -39,6 +39,15 @@
                     </div>
 
                     <div>
+                        <label for="author" class="mb-1.5 block text-sm font-semibold text-slate-700">Autor (opcional)</label>
+                        <input type="text" id="author" name="author" value="{{ old('author', $post?->author) }}"
+                               placeholder="Ej: Equipo de Comunicaciones"
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                        <p class="mt-1 text-xs text-slate-400">Se muestra junto a la fecha de publicación.</p>
+                        @error('author') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
                         <label for="category_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Categoría <span class="text-red-500">*</span></label>
                         <select id="category_id" name="category_id"
                                 class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
@@ -52,13 +61,20 @@
                         @error('category_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
 
-                    <div class="flex items-end pb-2.5">
+                    <div class="flex flex-col items-start gap-2 pb-2.5">
                         <label class="inline-flex cursor-pointer items-center gap-3">
                             <input type="checkbox" name="is_active" value="1"
                                    @checked(old('is_active', $post?->is_active ?? true))
                                    class="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                             <span class="text-sm font-semibold text-slate-700">Post activo (visible en el blog)</span>
                         </label>
+                        <label class="inline-flex cursor-pointer items-center gap-3">
+                            <input type="checkbox" name="is_featured" value="1"
+                                   @checked(old('is_featured', $post?->is_featured ?? false))
+                                   class="h-5 w-5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500">
+                            <span class="text-sm font-semibold text-slate-700">Destacado en portada</span>
+                        </label>
+                        <p class="pl-8 text-xs text-slate-400">Aparece en el carrusel «Últimas noticias» de la portada. Solo se muestra si el post pertenece a la categoría Noticias.</p>
                     </div>
 
                     <div class="md:col-span-2">
