@@ -86,6 +86,7 @@ class PostSeeder extends Seeder
                 'content' => $data['content'],
                 'cover_image' => $data['cover_image'],
                 'is_active' => true,
+                'is_featured' => $data['category'] === 'noticias',
                 'published_at' => $data['published_at'],
             ]);
         }

@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <link rel="icon" type="image/svg+xml" href="{{ url('favicon.svg') }}">
         <title>@yield('title', 'Administración') — Fundación Getsemaní</title>
         @vite(['resources/css/app.css', 'resources/js/admin.js'])
     </head>

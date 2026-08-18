@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
 #[Fillable([
     'category_id',
     'title',
+    'author',
     'slug',
     'excerpt',
     'content',
@@ -22,6 +23,7 @@ use Illuminate\Support\Str;
     'video_url',
     'video_path',
     'is_active',
+    'is_featured',
     'published_at',
 ])]
 class Post extends Model
@@ -35,6 +37,7 @@ class Post extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_featured' => 'boolean',
             'published_at' => 'datetime',
         ];
     }

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -12,6 +13,13 @@ use Tests\TestCase;
 class AdminPostControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_admin_can_create_a_post_with_cover_image_and_youtube_video(): void
     {
@@ -176,6 +184,20 @@ class AdminPostControllerTest extends TestCase
         $response->assertJsonStructure(['flash', 'html', 'current_page', 'last_page']);
         $this->assertFalse($post->fresh()->is_active);
         $this->assertStringContainsString('Activar', $response->json('html'));
+    }
+
+    public function test_ajax_featured_toggle_returns_json_and_flips_featured_status(): void
+    {
+        $category = Category::create(['name' => 'Noticias', 'slug' => 'noticias']);
+        $post = $this->makePost($category, 'Post a destacar', true);
+
+        $response = $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->post(route('admin.posts.featured', $post));
+
+        $response->assertOk();
+        $response->assertJsonStructure(['flash', 'html', 'current_page', 'last_page']);
+        $this->assertTrue($post->fresh()->is_featured);
+        $this->assertStringContainsString('Destacado', $response->json('html'));
     }
 
     public function test_ajax_delete_returns_json_and_removes_the_post(): void
