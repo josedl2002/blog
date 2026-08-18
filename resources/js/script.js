@@ -7,7 +7,27 @@ document.addEventListener('DOMContentLoaded', function() {
     initPasswordToggle();
     initLocationMap();
     initCompanyToggle();
+    initContactFormToggle();
 });
+
+function initContactFormToggle() {
+    const toggleBtn = document.getElementById('contact-toggle-btn');
+    const formWrapper = document.getElementById('contact-form-wrapper');
+    if (!toggleBtn || !formWrapper) return;
+
+    toggleBtn.addEventListener('click', function() {
+        toggleBtn.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+
+        setTimeout(function() {
+            toggleBtn.remove();
+            formWrapper.classList.remove('grid-rows-[0fr]', 'opacity-0', '-translate-y-2');
+            formWrapper.classList.add('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
+
+            const firstInput = formWrapper.querySelector('input[name="nombre"]');
+            if (firstInput) setTimeout(() => firstInput.focus(), 250);
+        }, 150);
+    });
+}
 
 function initCompanyToggle() {
     const toggle = document.getElementById('toggle-empresa');
@@ -17,13 +37,15 @@ function initCompanyToggle() {
 
     function updateState() {
         if (toggle.checked) {
-            container.classList.remove('hidden');
+            container.classList.remove('grid-rows-[0fr]', 'opacity-0', '-translate-y-1');
+            container.classList.add('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
             if (input) {
                 input.required = true;
-                setTimeout(() => input.focus(), 150);
+                setTimeout(() => input.focus(), 250);
             }
         } else {
-            container.classList.add('hidden');
+            container.classList.remove('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
+            container.classList.add('grid-rows-[0fr]', 'opacity-0', '-translate-y-1');
             if (input) {
                 input.required = false;
                 input.value = '';
@@ -32,7 +54,6 @@ function initCompanyToggle() {
     }
 
     toggle.addEventListener('change', updateState);
-    updateState();
 }
 
 function initLocationMap() {
