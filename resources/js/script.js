@@ -1,5 +1,6 @@
 import $ from 'jquery';
 import 'jquery-validation';
+import { brandSwal } from './sweetalert.js';
 
 window.$ = window.jQuery = $;
 
@@ -11,6 +12,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initCompanyToggle();
     initContactFormToggle();
     initContactValidation();
+
+    if (document.getElementById('contacto-success-flag')) {
+        showContactSuccess();
+    }
 });
 
 function initContactValidation() {
@@ -105,6 +110,15 @@ function showContactOverlay() {
     overlay.classList.remove('hidden');
     overlay.classList.add('flex');
     document.body.style.overflow = 'hidden';
+}
+
+function showContactSuccess() {
+    brandSwal.fire({
+        icon: 'success',
+        title: '¡Gracias por tu interés!',
+        text: 'Te hemos enviado un correo con más información sobre la Fundación Getsemaní.',
+        confirmButtonText: 'Aceptar'
+    });
 }
 
 function initContactFormToggle() {

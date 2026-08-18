@@ -540,6 +540,38 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 }
 .btn-accent:hover { background: var(--color-accent-hover); }
 
+/* ---------- SweetAlert2 (identidad Fundación Getsemaní) ---------- */
+.swal-popup {
+  border-radius: 1rem;
+  font-family: var(--font-body);
+  padding: 2rem 1.75rem;
+}
+.swal-popup .swal-title {
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+.swal-popup .swal-text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.swal-popup .swal-confirm {
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0.65rem 1.6rem;
+  transition: background-color 0.2s ease;
+}
+.swal-popup .swal-confirm:hover {
+  background: var(--color-accent-hover);
+}
+.swal-popup .swal-confirm:focus-visible {
+  outline: 3px solid rgba(255, 33, 135, 0.4);
+  outline-offset: 2px;
+}
+
 /* Estado activo en navbar con línea inferior sutil */
 .nav-link.active {
   background: transparent;

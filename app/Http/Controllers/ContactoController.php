@@ -57,6 +57,6 @@ class ContactoController extends Controller
         // Enviar correo de confirmación
         Mail::to($interesado->correo)->send(new contactoEmail($interesado));
 
-        return redirect()->back();
+        return redirect()->back()->with('contacto_success', true);
     }
 }
