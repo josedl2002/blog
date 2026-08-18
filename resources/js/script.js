@@ -81,6 +81,10 @@ function initContactValidation() {
         },
         errorPlacement: function(error, element) {
             error.insertAfter(element);
+        },
+        submitHandler: function(form) {
+            showContactOverlay();
+            form.submit();
         }
     });
 
@@ -92,6 +96,15 @@ function initContactValidation() {
             $empresaInput.next('p.text-rose-500').remove();
         }
     });
+}
+
+function showContactOverlay() {
+    const overlay = document.getElementById('contacto-overlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    document.body.style.overflow = 'hidden';
 }
 
 function initContactFormToggle() {
