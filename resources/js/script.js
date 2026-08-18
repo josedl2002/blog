@@ -1,4 +1,9 @@
 // Scripts públicos del sitio: menú móvil, carrusel, blog reactivo y newsletter.
+import $ from 'jquery';
+import 'jquery-validation';
+import { brandSwal } from './sweetalert.js';
+
+window.$ = window.jQuery = $;
 
 document.addEventListener('DOMContentLoaded', function() {
     initMobileNav();
@@ -8,6 +13,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initLocationMap();
     initHomeNewsCarousel();
     initNewsletter();
+    initCompanyToggle();
+    initContactFormToggle();
+    initContactValidation();
+
+    if (document.getElementById('contacto-success-flag')) {
+        showContactSuccess();
+    }
 });
 
 function initMobileNav() {
@@ -36,6 +48,155 @@ function initMobileNav() {
     window.addEventListener('resize', function() {
         if (window.innerWidth > 768) setOpen(false);
     });
+}
+
+function initContactValidation() {
+    const $form = $('#contacto-form');
+    if (!$form.length) return;
+
+    $form.validate({
+        rules: {
+            nombre: {
+                required: true,
+                minlength: 2,
+                maxlength: 100
+            },
+            apellido: {
+                required: true,
+                minlength: 2,
+                maxlength: 100
+            },
+            telefono: {
+                required: true,
+                minlength: 7,
+                maxlength: 20
+            },
+            correo: {
+                required: true,
+                email: true,
+                maxlength: 150
+            },
+            nombres_empresa: {
+                required: function() {
+                    return $('#toggle-empresa').is(':checked');
+                },
+                minlength: 2,
+                maxlength: 150
+            }
+        },
+        messages: {
+            nombre: {
+                required: 'Por favor, ingresa tu nombre.',
+                minlength: 'El nombre debe tener al menos 2 caracteres.'
+            },
+            apellido: {
+                required: 'Por favor, ingresa tu apellido.',
+                minlength: 'El apellido debe tener al menos 2 caracteres.'
+            },
+            telefono: {
+                required: 'Por favor, ingresa tu número de teléfono.',
+                minlength: 'El teléfono debe tener al menos 7 dígitos.'
+            },
+            correo: {
+                required: 'Por favor, ingresa tu correo electrónico.',
+                email: 'Por favor, introduce un correo electrónico válido.'
+            },
+            nombres_empresa: {
+                required: 'Por favor, ingresa el nombre de la empresa.',
+                minlength: 'El nombre de la empresa debe tener al menos 2 caracteres.'
+            }
+        },
+        errorElement: 'p',
+        errorClass: 'text-xs text-rose-500 font-medium mt-1',
+        highlight: function(element) {
+            $(element).addClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                      .removeClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+        },
+        unhighlight: function(element) {
+            $(element).removeClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                      .addClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+        },
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        },
+        submitHandler: function(form) {
+            showContactOverlay();
+            form.submit();
+        }
+    });
+
+    $('#toggle-empresa').on('change', function() {
+        if (!this.checked) {
+            const $empresaInput = $('#nombre_empresa');
+            $empresaInput.removeClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                         .addClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+            $empresaInput.next('p.text-rose-500').remove();
+        }
+    });
+}
+
+function showContactOverlay() {
+    const overlay = document.getElementById('contacto-overlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+}
+
+function showContactSuccess() {
+    brandSwal.fire({
+        icon: 'success',
+        title: '¡Gracias por tu interés!',
+        text: 'Te hemos enviado un correo con más información sobre la Fundación Getsemaní.',
+        confirmButtonText: 'Aceptar'
+    });
+}
+
+function initContactFormToggle() {
+    const toggleBtn = document.getElementById('contact-toggle-btn');
+    const formWrapper = document.getElementById('contact-form-wrapper');
+    if (!toggleBtn || !formWrapper) return;
+
+    toggleBtn.addEventListener('click', function() {
+        toggleBtn.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+
+        setTimeout(function() {
+            toggleBtn.remove();
+            formWrapper.classList.remove('grid-rows-[0fr]', 'opacity-0', '-translate-y-2');
+            formWrapper.classList.add('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
+
+            const firstInput = formWrapper.querySelector('input[name="nombre"]');
+            if (firstInput) setTimeout(() => firstInput.focus(), 250);
+        }, 150);
+    });
+}
+
+function initCompanyToggle() {
+    const toggle = document.getElementById('toggle-empresa');
+    const container = document.getElementById('empresa-field-container');
+    const input = document.getElementById('nombre_empresa');
+    if (!toggle || !container) return;
+
+    function updateState() {
+        if (toggle.checked) {
+            container.classList.remove('grid-rows-[0fr]', 'opacity-0', '-translate-y-1');
+            container.classList.add('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
+            if (input) {
+                input.required = true;
+                setTimeout(() => input.focus(), 250);
+            }
+        } else {
+            container.classList.remove('grid-rows-[1fr]', 'opacity-100', 'translate-y-0');
+            container.classList.add('grid-rows-[0fr]', 'opacity-0', '-translate-y-1');
+            if (input) {
+                input.required = false;
+                input.value = '';
+            }
+        }
+    }
+
+    toggle.addEventListener('change', updateState);
 }
 
 function initLocationMap() {
