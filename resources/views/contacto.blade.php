@@ -38,17 +38,40 @@
                 <!-- Formulario desplegable con animación fluida de Tailwind -->
                 <div id="contact-form-wrapper" class="grid {{ $isFormOpen ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-2' }} transition-all duration-300 ease-out">
                     <div class="overflow-hidden">
-                        <form class="newsletter-form" action="{{ route('contacto.store') }}" method="POST">
+                        <form id="contacto-form" class="newsletter-form" action="{{ route('contacto.store') }}" method="POST" novalidate>
                             @csrf
                             <div class="grid gap-3">
-                                <input type="text" name="nombre" placeholder="Tu nombre" value="{{ old('nombre') }}" required 
-                                       class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="text" name="apellido" placeholder="Tu apellido" value="{{ old('apellido') }}" required 
-                                       class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="tel" name="telefono" placeholder="Tu número de teléfono" value="{{ old('telefono') }}" required 
-                                       class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="email" name="correo" placeholder="Tu correo electrónico" value="{{ old('correo') }}" required 
-                                       class="form-input">
+                                <div>
+                                    <input type="text" name="nombre" placeholder="Tu nombre" value="{{ old('nombre') }}" 
+                                           class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border @error('nombre') border-rose-400 @else border-slate-200 @enderror rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                    @error('nombre')
+                                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <input type="text" name="apellido" placeholder="Tu apellido" value="{{ old('apellido') }}" 
+                                           class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border @error('apellido') border-rose-400 @else border-slate-200 @enderror rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                    @error('apellido')
+                                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <input type="tel" name="telefono" placeholder="Tu número de teléfono" value="{{ old('telefono') }}" 
+                                           class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border @error('telefono') border-rose-400 @else border-slate-200 @enderror rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                    @error('telefono')
+                                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <input type="email" name="correo" placeholder="Tu correo electrónico" value="{{ old('correo') }}" 
+                                           class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border @error('correo') border-rose-400 @else border-slate-200 @enderror rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                    @error('correo')
+                                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
 
                                 <div class="w-full">
                                     <label for="toggle-empresa" class="flex items-center justify-between cursor-pointer select-none py-1.5">
@@ -62,7 +85,10 @@
                                     <div id="empresa-field-container" class="grid {{ old('representa_empresa') ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-1' }} transition-all duration-300 ease-out">
                                         <div class="overflow-hidden pt-1">
                                             <input type="text" id="nombre_empresa" name="nombres_empresa" placeholder="Nombre de la empresa" value="{{ old('nombres_empresa') }}" 
-                                                   class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                                   class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border @error('nombres_empresa') border-rose-400 @else border-slate-200 @enderror rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
+                                            @error('nombres_empresa')
+                                                <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>

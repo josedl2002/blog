@@ -1,5 +1,7 @@
-// Mobile nav toggle - removido del navbar, manteniendo funcionalidad básica
-// El carrusel del hero funciona con HTML/CSS, este script maneja accesibilidad básica
+import $ from 'jquery';
+import 'jquery-validation';
+
+window.$ = window.jQuery = $;
 
 document.addEventListener('DOMContentLoaded', function() {
     // Inicializar carrusel de hero - flechas y puntos
@@ -8,7 +10,89 @@ document.addEventListener('DOMContentLoaded', function() {
     initLocationMap();
     initCompanyToggle();
     initContactFormToggle();
+    initContactValidation();
 });
+
+function initContactValidation() {
+    const $form = $('#contacto-form');
+    if (!$form.length) return;
+
+    $form.validate({
+        rules: {
+            nombre: {
+                required: true,
+                minlength: 2,
+                maxlength: 100
+            },
+            apellido: {
+                required: true,
+                minlength: 2,
+                maxlength: 100
+            },
+            telefono: {
+                required: true,
+                minlength: 7,
+                maxlength: 20
+            },
+            correo: {
+                required: true,
+                email: true,
+                maxlength: 150
+            },
+            nombres_empresa: {
+                required: function() {
+                    return $('#toggle-empresa').is(':checked');
+                },
+                minlength: 2,
+                maxlength: 150
+            }
+        },
+        messages: {
+            nombre: {
+                required: 'Por favor, ingresa tu nombre.',
+                minlength: 'El nombre debe tener al menos 2 caracteres.'
+            },
+            apellido: {
+                required: 'Por favor, ingresa tu apellido.',
+                minlength: 'El apellido debe tener al menos 2 caracteres.'
+            },
+            telefono: {
+                required: 'Por favor, ingresa tu número de teléfono.',
+                minlength: 'El teléfono debe tener al menos 7 dígitos.'
+            },
+            correo: {
+                required: 'Por favor, ingresa tu correo electrónico.',
+                email: 'Por favor, introduce un correo electrónico válido.'
+            },
+            nombres_empresa: {
+                required: 'Por favor, ingresa el nombre de la empresa.',
+                minlength: 'El nombre de la empresa debe tener al menos 2 caracteres.'
+            }
+        },
+        errorElement: 'p',
+        errorClass: 'text-xs text-rose-500 font-medium mt-1',
+        highlight: function(element) {
+            $(element).addClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                      .removeClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+        },
+        unhighlight: function(element) {
+            $(element).removeClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                      .addClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+        },
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        }
+    });
+
+    $('#toggle-empresa').on('change', function() {
+        if (!this.checked) {
+            const $empresaInput = $('#nombre_empresa');
+            $empresaInput.removeClass('border-rose-400 focus:border-rose-500 focus:ring-rose-200')
+                         .addClass('border-slate-200 focus:border-[#353994] focus:ring-[#353994]/20');
+            $empresaInput.next('p.text-rose-500').remove();
+        }
+    });
+}
 
 function initContactFormToggle() {
     const toggleBtn = document.getElementById('contact-toggle-btn');

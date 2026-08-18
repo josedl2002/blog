@@ -23,12 +23,24 @@ class ContactoController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nombre' => ['required', 'string', 'max:255'],
-            'apellido' => ['required', 'string', 'max:255'],
-            'correo' => ['required', 'string', 'email', 'max:255', 'unique:interesados,correo'],
-            'telefono' => ['required', 'string', 'max:50'],
+            'nombre' => ['required', 'string', 'min:2', 'max:100'],
+            'apellido' => ['required', 'string', 'min:2', 'max:100'],
+            'correo' => ['required', 'string', 'email', 'max:150', 'unique:interesados,correo'],
+            'telefono' => ['required', 'string', 'min:7', 'max:20'],
             'representa_empresa' => ['nullable', 'boolean'],
-            'nombres_empresa' => ['nullable', 'required_if:representa_empresa,1,true', 'string', 'max:255'],
+            'nombres_empresa' => ['nullable', 'required_if:representa_empresa,1,true', 'string', 'min:2', 'max:150'],
+        ], [
+            'nombre.required' => 'Por favor, ingresa tu nombre.',
+            'nombre.min' => 'El nombre debe tener al menos :min caracteres.',
+            'apellido.required' => 'Por favor, ingresa tu apellido.',
+            'apellido.min' => 'El apellido debe tener al menos :min caracteres.',
+            'correo.required' => 'Por favor, ingresa tu correo electrónico.',
+            'correo.email' => 'Por favor, introduce un correo electrónico válido.',
+            'correo.unique' => 'Este correo electrónico ya está registrado.',
+            'telefono.required' => 'Por favor, ingresa tu número de teléfono.',
+            'telefono.min' => 'El teléfono debe tener al menos :min dígitos.',
+            'nombres_empresa.required_if' => 'Por favor, ingresa el nombre de la empresa.',
+            'nombres_empresa.min' => 'El nombre de la empresa debe tener al menos :min caracteres.',
         ]);
 
         $representaEmpresa = $request->boolean('representa_empresa');
