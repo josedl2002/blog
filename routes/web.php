@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\loginController;
 use Illuminate\Support\Facades\Route;
@@ -12,9 +13,8 @@ Route::view('/quienes-somos', 'quienes-somos')->name('quienes-somos');
 Route::get('/blog', [PostController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [PostController::class, 'show'])->name('blog.show');
 Route::view('/donar', 'donaciones')->name('donar');
-Route::view('/contacto', 'contacto')->name('contacto');
-
-Route::view('/contacto', 'contacto')->name('contacto');
+Route::get('/contacto', [ContactoController::class, 'index'])->name('contacto');
+Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 
 Route::prefix('admin')->group(function () {
     Route::redirect('/', '/admin/posts');

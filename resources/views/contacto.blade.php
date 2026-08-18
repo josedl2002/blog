@@ -22,9 +22,13 @@
             <div class="max-w-md mx-auto">
                 <h2 class="section-title mb-2">Mantente al día</h2>
                 <p class="text-text-muted mb-6">Recibe nuestras noticias e historias directamente en tu correo.</p>
+                @php
+                    $isFormOpen = $errors->any() || old('nombre');
+                @endphp
+
                 <!-- Botón Desplegable Contáctanos Aquí (100% Tailwind) -->
-                <button type="button" id="contact-toggle-btn" aria-expanded="false" aria-controls="contact-form-container"
-                        class="w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-3 min-h-[44px] rounded-lg bg-[#FF2187] hover:bg-[#E01B74] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#353994] transition-all duration-200 cursor-pointer">
+                <button type="button" id="contact-toggle-btn" aria-expanded="{{ $isFormOpen ? 'true' : 'false' }}" aria-controls="contact-form-wrapper"
+                        class="{{ $isFormOpen ? 'hidden ' : '' }}w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-3 min-h-[44px] rounded-lg bg-[#FF2187] hover:bg-[#E01B74] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#353994] transition-all duration-200 cursor-pointer">
                     <span>Contáctanos aquí</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -32,31 +36,32 @@
                 </button>
 
                 <!-- Formulario desplegable con animación fluida de Tailwind -->
-                <div id="contact-form-wrapper" class="grid grid-rows-[0fr] opacity-0 -translate-y-2 transition-all duration-300 ease-out">
+                <div id="contact-form-wrapper" class="grid {{ $isFormOpen ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-2' }} transition-all duration-300 ease-out">
                     <div class="overflow-hidden">
-                        <form class="newsletter-form" action="#" method="post">
+                        <form class="newsletter-form" action="{{ route('contacto.store') }}" method="POST">
+                            @csrf
                             <div class="grid gap-3">
-                                <input type="text" name="nombre" placeholder="Tu nombre" required 
+                                <input type="text" name="nombre" placeholder="Tu nombre" value="{{ old('nombre') }}" required 
                                        class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="text" name="apellido" placeholder="Tu apellido" required 
+                                <input type="text" name="apellido" placeholder="Tu apellido" value="{{ old('apellido') }}" required 
                                        class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="tel" name="telefono" placeholder="Tu número de teléfono" required 
+                                <input type="tel" name="telefono" placeholder="Tu número de teléfono" value="{{ old('telefono') }}" required 
                                        class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
-                                <input type="email" name="email" placeholder="Tu correo electrónico" required 
+                                <input type="email" name="correo" placeholder="Tu correo electrónico" value="{{ old('correo') }}" required 
                                        class="form-input">
 
                                 <div class="w-full">
                                     <label for="toggle-empresa" class="flex items-center justify-between cursor-pointer select-none py-1.5">
                                         <span class="text-sm font-medium text-slate-700">¿Pertenece a una empresa?</span>
                                         <div class="relative inline-flex items-center">
-                                            <input type="checkbox" id="toggle-empresa" name="pertenece_empresa" value="1" class="sr-only peer">
+                                            <input type="checkbox" id="toggle-empresa" name="representa_empresa" value="1" {{ old('representa_empresa') ? 'checked' : '' }} class="sr-only peer">
                                             <div class="w-11 h-6 bg-slate-300 border-0 outline-none rounded-full peer peer-checked:bg-[#353994] transition-colors duration-200"></div>
                                             <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white border-0 rounded-full shadow-md transition-transform duration-200 peer-checked:translate-x-5 pointer-events-none"></div>
                                         </div>
                                     </label>
-                                    <div id="empresa-field-container" class="grid grid-rows-[0fr] opacity-0 -translate-y-1 transition-all duration-300 ease-out">
+                                    <div id="empresa-field-container" class="grid {{ old('representa_empresa') ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-1' }} transition-all duration-300 ease-out">
                                         <div class="overflow-hidden pt-1">
-                                            <input type="text" id="nombre_empresa" name="nombre_empresa" placeholder="Nombre de la empresa" 
+                                            <input type="text" id="nombre_empresa" name="nombres_empresa" placeholder="Nombre de la empresa" value="{{ old('nombres_empresa') }}" 
                                                    class="w-full px-4 py-3 bg-white text-[#2A2C5C] text-sm border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:border-[#353994] focus:ring-2 focus:ring-[#353994]/20 transition-all duration-200">
                                         </div>
                                     </div>
