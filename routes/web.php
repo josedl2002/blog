@@ -16,7 +16,14 @@ Route::view('/contacto', 'contacto')->name('contacto');
 
 Route::view('/contacto', 'contacto')->name('contacto');
 
-Route::prefix('admin')->group(function () {
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [loginController::class, 'index'])->name('login');
+    Route::post('/login', [loginController::class, 'authenticate']);
+});
+
+Route::middleware('auth')->group(function () {
+    //Rutas exclisivas del usuario.
+    Route::prefix('admin')->group(function () {
     Route::redirect('/', '/admin/posts');
 
     Route::resource('posts', AdminPostController::class)
@@ -30,14 +37,6 @@ Route::prefix('admin')->group(function () {
         ->except(['show', 'create', 'edit'])
         ->names('admin.categories');
 });
-
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [loginController::class, 'index'])->name('login');
-    Route::post('/login', [loginController::class, 'authenticate']);
-});
-
-Route::middleware('auth')->group(function () {
-    //Rutas exclisivas del usuario.
 });
 
 Route::post('/logout', [loginController::class, 'logout'])
