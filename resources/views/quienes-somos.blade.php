@@ -70,22 +70,30 @@
                 <h2 class="section-title">Resultados que inspiran</h2>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div class="stat-card">
-                    <p class="stat-number">+280,000</p>
-                    <p class="stat-label">Beneficiados</p>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-number">+20</p>
-                    <p class="stat-label">Colegios</p>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-number">+13</p>
-                    <p class="stat-label">Años de historia</p>
-                </div>
-                <div class="stat-card">
-                    <p class="stat-number">+8</p>
-                    <p class="stat-label">Regiones</p>
-                </div>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title stat-figure font-semibold">+280,000</h3>
+                        <p class="news-excerpt">Beneficiados</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title stat-figure font-semibold">+20</h3>
+                        <p class="news-excerpt">Colegios</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title stat-figure font-semibold">+13</h3>
+                        <p class="news-excerpt">Años de historia</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-body">
+                        <h3 class="news-title stat-figure font-semibold">+8</h3>
+                        <p class="news-excerpt">Regiones</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

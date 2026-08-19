@@ -309,7 +309,7 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 
 .pill-secondary {
   color: var(--color-secondary);
-  border-color: rgba(8, 145, 178, 0.35);
+  border-color: rgba(0, 150, 55, 0.35);
 }
 
 .pill-closed {
@@ -1175,7 +1175,7 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: #006070;
+  background: var(--color-primary);
   color: #ffffff;
   padding: 4rem 0 2rem;
 }
@@ -1747,6 +1747,42 @@ p { line-height: 1.8; margin-bottom: 1rem; }
 }
 .band-blue :is(.news-card, .essential-card, .mission-card, .testimonio-card) .read-more {
   color: var(--color-secondary) !important;
+}
+
+/* Botón outline sobre banda azul: fondo sólido distinto del gradiente */
+.band-blue .btn-outline {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--color-primary);
+}
+.band-blue .btn-outline:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Tarjetas de estadísticas (fondo blanco) dentro de band-blue: re-oscurecer */
+.band-blue .stat-card {
+  color: var(--color-text) !important;
+}
+.band-blue .stat-number {
+  color: var(--color-primary) !important;
+}
+.band-blue .stat-label {
+  color: var(--color-text-muted) !important;
+}
+
+/* Cifras destacadas de la sección de impacto (estilo tarjeta de noticias) */
+.stat-figure {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+.band-blue .stat-figure {
+  color: var(--color-primary) !important;
 }
 
 .band-gray { background-color: #ECF0F5 !important; }
