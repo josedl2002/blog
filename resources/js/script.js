@@ -1,9 +1,9 @@
-// Scripts públicos del sitio: menú móvil, carrusel, blog reactivo y newsletter.
 import $ from 'jquery';
 import 'jquery-validation';
 import { brandSwal } from './sweetalert.js';
 
 window.$ = window.jQuery = $;
+// Scripts públicos del sitio: menú móvil, carrusel, blog reactivo y newsletter.
 
 document.addEventListener('DOMContentLoaded', function() {
     initMobileNav();
@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeroCarousel();
     initPasswordToggle();
     initLocationMap();
-    initHomeNewsCarousel();
-    initNewsletter();
     initCompanyToggle();
     initContactFormToggle();
     initContactValidation();
+    initHomeNewsCarousel();
+    initNewsletter();
 
     if (document.getElementById('contacto-success-flag')) {
         showContactSuccess();
@@ -197,6 +197,34 @@ function initCompanyToggle() {
     }
 
     toggle.addEventListener('change', updateState);
+}
+
+function initMobileNav() {
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('mainNav');
+    if (!toggle || !menu) return;
+
+    const setOpen = function(open) {
+        menu.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+
+    toggle.addEventListener('click', function() {
+        setOpen(!menu.classList.contains('active'));
+    });
+
+    menu.addEventListener('click', function(event) {
+        if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) setOpen(false);
+    });
 }
 
 function initLocationMap() {

@@ -2,10 +2,11 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\loginController;
 use App\Http\Controllers\NewsletterController;
-use App\Http\Controllers\PostController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,7 +17,8 @@ Route::view('/quienes-somos', 'quienes-somos')->name('quienes-somos');
 Route::get('/blog', [PostController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [PostController::class, 'show'])->name('blog.show');
 Route::view('/donar', 'donaciones')->name('donar');
-Route::view('/contacto', 'contacto')->name('contacto');
+Route::get('/contacto', [ContactoController::class, 'index'])->name('contacto');
+Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
 Route::view('/politica-privacidad', 'politica-privacidad')->name('politica-privacidad');
 Route::post('/suscripcion', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
