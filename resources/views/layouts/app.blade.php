@@ -14,13 +14,13 @@
         <meta property="og:type" content="@yield('og_type', 'website')">
         <meta property="og:title" content="@yield('og_title', 'Fundación Getsemaní — Educación y desarrollo comunitario')">
         <meta property="og:description" content="@yield('og_description', 'Descubre las historias, programas e impacto de la Fundación Getsemaní en las comunidades más vulnerables de Colombia.')">
-        <meta property="og:image" content="@yield('og_image', url('logo/logo-principal.svg'))">
+        <meta property="og:image" content="@yield('og_image', url('logo/logo-principal.png'))">
         <meta property="og:url" content="{{ url()->current() }}">
 
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="@yield('og_title', 'Fundación Getsemaní')">
         <meta name="twitter:description" content="@yield('og_description', 'Fundación Getsemaní — educación y desarrollo comunitario.')">
-        <meta name="twitter:image" content="@yield('og_image', url('logo/logo-principal.svg'))">
+        <meta name="twitter:image" content="@yield('og_image', url('logo/logo-principal.png'))">
 
         @if (config('services.analytics.gtag_id'))
             <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('services.analytics.gtag_id') }}"></script>
@@ -38,9 +38,10 @@
         <header class="site-header">
             <nav class="navbar container" aria-label="Navegación principal">
                 <a href="{{ route('home') }}" class="brand" aria-label="Fundación Getsemaní — inicio">
-                    <img src="{{ asset('logo/logo-principal.svg') }}"
+                    <img src="{{ asset('logo/logo-principal.png') }}"
                          alt="Fundación Getsemaní"
                          class="brand-logo">
+                    <span class="brand-name">Fundación Getsemaní</span>
                 </a>
 
                 <div class="main-nav" id="mainNav">
@@ -76,7 +77,7 @@
                 <div class="footer-columns">
                     <div class="footer-col footer-col--brand">
                         <div class="footer-brand-row">
-                            <img src="{{ asset('logo/logo-principal.svg') }}"
+                            <img src="{{ asset('logo/logo-principal.png') }}"
                                  alt="Fundación Getsemaní"
                                  class="footer-logo">
                             <span class="footer-brand-name">Fundación Getsemaní</span>

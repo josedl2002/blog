@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Hero Section - 2 Columnas con Carrusel --}}
-    <section class="hero">
+    <section class="hero band-blue">
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content">
@@ -67,7 +67,7 @@
     </section>
 
     {{-- Sección de Noticias Destacadas (desde el blog) --}}
-    <section class="news-section">
+    <section class="news-section band-gray">
         <div class="container">
             <div class="section-header">
                 <p class="section-kicker">Destacadas</p>
@@ -136,7 +136,7 @@
     </section>
 
     {{-- Donaciones --}}
-    <section class="donate-banner">
+    <section class="donate-banner band-blue">
         <div class="container">
             <div class="donate-banner-inner">
                 <div class="donate-banner-text">

@@ -3,7 +3,7 @@
 @section('title', 'Política de Privacidad — Fundación Getsemaní')
 
 @section('content')
-    <section class="section-padding">
+    <section class="section-padding band-blue">
         <div class="container" style="max-width: 820px">
             <div class="section-header" style="margin-left:0">
                 <p class="section-kicker">Legal</p>

@@ -9,7 +9,7 @@
 
 @section('content')
     {{-- Hero del Post --}}
-    <section class="hero-section">
+    <section class="hero-section band-blue">
         <div class="container">
             <div class="max-w-3xl mx-auto">
                 <p class="section-kicker">{{ $post->category?->name }}</p>
@@ -25,7 +25,7 @@
     </section>
 
     {{-- Contenido del Post --}}
-    <section class="section-padding">
+    <section class="section-padding band-gray">
         <div class="container">
             <div class="max-w-3xl mx-auto">
                 {{-- Breadcrumb --}}
@@ -114,7 +114,7 @@
 
     {{-- Posts Relacionados --}}
     @if ($relatedPosts->isNotEmpty())
-        <section class="news-section bg-muted" style="padding-top: var(--spacing-section); padding-bottom: var(--spacing-section)">
+        <section class="news-section bg-muted band-blue" style="padding-top: var(--spacing-section); padding-bottom: var(--spacing-section)">
             <div class="container">
                 <div class="section-header">
                     <p class="section-kicker">Sigue leyendo</p>

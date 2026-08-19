@@ -38,7 +38,7 @@ class loginController extends Controller
             RateLimiter::clear($this->throttleKey($request));
             $request->session()->regenerate();
 
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route('admin.posts.index'));
         }
 
         RateLimiter::hit($this->throttleKey($request));

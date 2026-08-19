@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- Sección principal: Nosotros --}}
-    <section id="about" class="about-section">
+    <section id="about" class="about-section band-blue">
         <div class="container">
             <div class="about-grid">
                 <figure class="about-media">
@@ -50,7 +50,7 @@
     </section>
 
     {{-- Dónde estamos ubicados --}}
-    <section class="section-padding">
+    <section class="section-padding band-gray">
         <div class="container">
             <div class="section-header text-center" style="margin-left:auto;margin-right:auto">
                 <h2 class="section-title">¿Dónde estamos ubicados?</h2>
@@ -63,7 +63,7 @@
     </section>
 
     {{-- Impacto en Números --}}
-    <section class="stats-section bg-muted">
+    <section class="stats-section bg-muted band-blue">
         <div class="container">
             <div class="section-header text-center" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Nuestro impacto</p>
@@ -91,7 +91,7 @@
     </section>
 
     {{-- Contexto de la fundación --}}
-    <section class="bg-muted section-padding">
+    <section class="bg-muted section-padding band-gray">
         <div class="container">
             <div class="max-w-3xl mx-auto">
                 <div class="mission-card">
@@ -114,7 +114,7 @@
     </section>
 
     {{-- Nuestra Vulnerabilidad --}}
-    <section class="section-padding">
+    <section class="section-padding band-blue">
         <div class="container">
             <div class="section-header" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Por qué lo hacemos</p>
@@ -144,7 +144,7 @@
     </section>
 
     {{-- Nuestros Programas --}}
-    <section class="section-padding">
+    <section class="section-padding band-gray">
         <div class="container">
             <div class="section-header" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Qué hacemos</p>
@@ -216,7 +216,7 @@
     </section>
 
     {{-- Otras líneas de trabajo --}}
-    <section class="bg-muted section-padding">
+    <section class="bg-muted section-padding band-blue">
         <div class="container">
             <div class="section-header">
                 <p class="section-kicker">Más allá de los programas</p>
@@ -234,7 +234,7 @@
     </section>
 
     {{-- Historia Destacada --}}
-    <section class="section-padding">
+    <section class="section-padding band-gray">
         <div class="container">
             <div class="historias-grid">
                 <div>

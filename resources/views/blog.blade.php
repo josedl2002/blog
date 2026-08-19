@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- Hero del Blog --}}
-    <section class="hero-section">
+    <section class="hero-section band-blue">
         <div class="container">
             <div class="max-w-2xl mx-auto text-center">
                 <p class="section-kicker">Nuestro blog</p>
@@ -17,7 +17,7 @@
     </section>
 
     {{-- Grilla de Artículos (reactiva: paginación y filtro vía AJAX) --}}
-    <section class="news-section" style="padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
+    <section class="news-section band-gray" style="padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
         <div class="container">
             <div id="blog-posts" aria-live="polite">
                 @include('blog.partials.posts-grid', [
