@@ -38,7 +38,7 @@
                 <!-- Formulario desplegable con animación fluida de Tailwind -->
                 <div id="contact-form-wrapper" class="grid {{ $isFormOpen ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-2' }} transition-all duration-300 ease-out">
                     <div class="overflow-hidden">
-                        <form id="contacto-form" class="newsletter-form" action="{{ route('contacto.store') }}" method="POST" novalidate>
+                        <form id="contacto-form" action="{{ route('contacto.store') }}" method="POST" novalidate>
                             @csrf
                             <div class="grid gap-3">
                                 <div>
@@ -94,32 +94,14 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-accent w-full">
-                                    Suscribirme
+                                    Contactar
                                 </button>
                             </div>
                         </form>
                         <p class="text-text-muted text-sm mt-4">No compartimos tus datos con terceros.</p>
                     </div>
                 </div>
-                <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="post" novalidate>
-                    @csrf
-                    <div class="grid gap-3">
-                        <input type="email" name="email" placeholder="Tu correo electrónico" required
-                               class="form-input">
-                        <label class="checkbox-consent">
-                            <input type="checkbox" name="consent" value="1" required>
-                            <span>Acepto el tratamiento de mis datos personales conforme a la
-                                <a href="{{ route('politica-privacidad') }}" target="_blank" rel="noopener">política de privacidad</a>.</span>
-                        </label>
-                        <button type="submit" class="btn btn-accent w-full">
-                            Suscribirme
-                        </button>
-                    </div>
-                </form>
-                <p class="newsletter-feedback" role="status" aria-live="polite"></p>
-                <p class="text-text-muted text-sm mt-4">No compartimos tus datos con terceros.</p>
-            </div>
-        </div>
+                
     </section>
 
     {{-- Sedes --}}
