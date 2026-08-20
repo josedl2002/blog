@@ -123,7 +123,7 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <p>&copy; {{ date('Y') }} Fundación Getsemaní. Todos los derechos reservados.</p>
+                    <p>&copy; {{ date('Y') }}  Colmadotech SAS. Todos los derechos reservados.</p>
                     <a href="{{ route('politica-privacidad') }}">Política de privacidad</a>
                 </div>
             </div>

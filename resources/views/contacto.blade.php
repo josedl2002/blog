@@ -38,7 +38,7 @@
                 <!-- Formulario desplegable con animación fluida de Tailwind -->
                 <div id="contact-form-wrapper" class="grid {{ $isFormOpen ? 'grid-rows-[1fr] opacity-100 translate-y-0' : 'grid-rows-[0fr] opacity-0 -translate-y-2' }} transition-all duration-300 ease-out">
                     <div class="overflow-hidden">
-                        <form id="contacto-form" class="newsletter-form" action="{{ route('contacto.store') }}" method="POST" novalidate>
+                        <form id="contacto-form" action="{{ route('contacto.store') }}" method="POST" novalidate>
                             @csrf
                             <div class="grid gap-3">
                                 <div>
@@ -94,7 +94,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-accent w-full">
-                                    Suscribirme
+                                    Contactar
                                 </button>
                             </div>
                         </form>
