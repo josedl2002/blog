@@ -8,21 +8,18 @@
 
     <div class="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#009637]/15 bg-white p-10 shadow-[0_8px_24px_-2px_rgba(0,0,0,0.12)]">
         <div class="absolute inset-x-0 top-0 h-1.5"
-             style="background: linear-gradient(90deg, #009637 0 70%, #FFC500 70% 90%, #FF2187 90% 100%);"></div>
+             style="background: linear-gradient(90deg, #009637 0 70%, #FFC501 70% 90%, #F42B87 90% 100%);"></div>
 
         <div class="mb-7 text-center">
-            <span class="mb-3 inline-flex" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="44" height="44">
-                    <circle cx="20" cy="20" r="18" fill="#009637"/>
-                    <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#FF2187"/>
-                </svg>
-            </span>
+            <img src="{{ asset('logo/logo-principal.png') }}"
+                 alt="Logotipo Fundación Getsemaní"
+                 class="mx-auto mb-4 block h-16 w-auto">
             <h1 class="mb-1 font-serif text-[28px] leading-tight text-[#0F172A]">Bienvenido de nuevo</h1>
             <p class="text-sm text-[#64748B]">Inicia sesión en tu cuenta de la Fundación Getsemaní.</p>
         </div>
 
         @if ($errors->any())
-            <div role="alert" class="mb-5 rounded-md border border-[#FFC500] border-l-4 border-l-[#FF2187] bg-[#FFC500]/15 px-4 py-3 text-sm text-[#7a5b00]">
+            <div role="alert" class="mb-5 rounded-md border border-[#FFC501] border-l-4 border-l-[#F42B87] bg-[#FFC501]/15 px-4 py-3 text-sm text-[#7a5b00]">
                 @foreach ($errors->all() as $error)
                     <p>{{ $error }}</p>
                 @endforeach
@@ -36,7 +33,7 @@
                 <label for="email" class="mb-1.5 block text-sm font-semibold text-[#0F172A]">Correo electrónico</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}"
                        required autofocus autocomplete="username" placeholder="tucorreo@ejemplo.com"
-                       class="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0F172A] outline-none transition focus:border-[#FF2187] focus:ring-2 focus:ring-[#FF2187]/20">
+                       class="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0F172A] outline-none transition focus:border-[#F42B87] focus:ring-2 focus:ring-[#F42B87]/20">
             </div>
 
             <div>
@@ -44,9 +41,9 @@
                 <div class="relative">
                     <input id="password" type="password" name="password"
                            required autocomplete="current-password" placeholder="••••••••"
-                           class="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 pr-11 text-sm text-[#0F172A] outline-none transition focus:border-[#FF2187] focus:ring-2 focus:ring-[#FF2187]/20">
+                           class="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 pr-11 text-sm text-[#0F172A] outline-none transition focus:border-[#F42B87] focus:ring-2 focus:ring-[#F42B87]/20">
                     <button type="button" data-password-toggle="#password" aria-label="Mostrar contraseña" aria-pressed="false"
-                            class="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition hover:text-[#009637] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2187]/30">
+                            class="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition hover:text-[#009637] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F42B87]/30">
                         <svg class="eye-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
                             <circle cx="12" cy="12" r="3"/>

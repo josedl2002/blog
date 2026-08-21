@@ -13,10 +13,9 @@
             {{-- Sidebar --}}
             <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-200">
                 <div class="flex items-center gap-3 border-b border-slate-800 px-5 py-5">
-                    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-                        <circle cx="20" cy="20" r="18" fill="#2E7D32"/>
-                        <path d="M20 6 C28 12 34 20 28 28 C22 34 12 30 12 22 C12 12 14 8 20 6 Z" fill="#1565C0"/>
-                    </svg>
+                    <img src="{{ asset('logo/logo-principal.png') }}"
+                         alt="Logotipo Fundación Getsemaní"
+                         class="h-10 w-auto rounded-md bg-white p-1">
                     <div class="leading-tight">
                         <strong class="block text-sm text-white">Getsemaní</strong>
                         <small class="text-xs text-slate-400">Panel de administración</small>
@@ -44,7 +43,7 @@
                 </nav>
 
                 <div class="border-t border-slate-800 px-3 py-4">
-                    <a href="{{ route('home') }}" target="_blank"
+                    <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800">
                         <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>

@@ -15,7 +15,7 @@
 
         <style>
             :root {
-                --color-primary: #10B981;
+                --color-primary: #353994;
                 --color-text: #0F172A;
                 --color-muted: #64748B;
             }
@@ -88,7 +88,7 @@
                 transition: background 0.2s ease, transform 0.2s ease;
             }
 
-            .btn-primary:hover { background: #0EA371; }
+            .btn-primary:hover { background: #2A2C75; }
 
             .btn-primary:focus-visible {
                 outline: 2px solid var(--color-primary);
