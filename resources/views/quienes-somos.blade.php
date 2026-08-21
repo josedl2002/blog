@@ -10,6 +10,7 @@
                 <figure class="about-media">
                     <img src="{{ asset('IMG/foto-fundacion.jpeg') }}"
                          alt="Comunidad beneficiada por la fundación"
+                         width="1200" height="800"
                          class="about-image"
                          loading="lazy">
                     <div class="about-badge">
@@ -52,24 +53,24 @@
     {{-- Dónde estamos ubicados --}}
     <section class="section-padding band-gray">
         <div class="container">
-            <div class="section-header text-center" style="margin-left:auto;margin-right:auto">
+            <div class="section-header text-center reveal-up" style="margin-left:auto;margin-right:auto">
                 <h2 class="section-title">¿Dónde estamos ubicados?</h2>
             </div>
             <p class="text-text-muted leading-relaxed mb-4">
                 Puedes encontrarnos en Colombia, Valle del Cauca, Buenaventura, Calle 2.
             </p>
-            <div id="map" class="h-[420px] w-full overflow-hidden rounded-2xl border border-[#10B981]/15"></div>
+            <div id="map" class="h-[420px] w-full overflow-hidden rounded-2xl border border-[#353994]/15"></div>
         </div>
     </section>
 
     {{-- Impacto en Números --}}
     <section class="stats-section bg-muted band-blue">
         <div class="container">
-            <div class="section-header text-center" style="margin-left:auto;margin-right:auto">
+            <div class="section-header text-center reveal-up" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Nuestro impacto</p>
                 <h2 class="section-title">Resultados que inspiran</h2>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center reveal-up">
                 <article class="news-card">
                     <div class="news-body">
                         <h3 class="news-title stat-figure font-semibold">+280,000</h3>
@@ -101,7 +102,7 @@
     {{-- Contexto de la fundación --}}
     <section class="bg-muted section-padding band-gray">
         <div class="container">
-            <div class="max-w-3xl mx-auto">
+            <div class="max-w-3xl mx-auto reveal-up">
                 <div class="mission-card">
                     <h3 class="mission-title">Nuestro contexto</h3>
                     <p class="text-text-muted leading-relaxed">
@@ -124,11 +125,11 @@
     {{-- Nuestra Vulnerabilidad --}}
     <section class="section-padding band-blue">
         <div class="container">
-            <div class="section-header" style="margin-left:auto;margin-right:auto">
+            <div class="section-header reveal-up" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Por qué lo hacemos</p>
                 <h2 class="section-title">Nuestra Vulnerabilidad</h2>
             </div>
-            <div class="news-grid">
+            <div class="news-grid reveal-up">
                 <article class="news-card">
                     <div class="news-body">
                         <h3 class="news-title font-semibold">Inseguridad Alimentaria</h3>
@@ -154,11 +155,11 @@
     {{-- Nuestros Programas --}}
     <section class="section-padding band-gray">
         <div class="container">
-            <div class="section-header" style="margin-left:auto;margin-right:auto">
+            <div class="section-header reveal-up" style="margin-left:auto;margin-right:auto">
                 <p class="section-kicker">Qué hacemos</p>
                 <h2 class="section-title">Nuestros Programas</h2>
             </div>
-            <div class="news-grid">
+            <div class="news-grid reveal-up">
                 <article class="news-card">
                     <div class="news-body">
                         <h3 class="news-title font-semibold">Alcance / "Vamos Tura"</h3>
@@ -226,11 +227,11 @@
     {{-- Otras líneas de trabajo --}}
     <section class="bg-muted section-padding band-blue">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-up">
                 <p class="section-kicker">Más allá de los programas</p>
                 <h2 class="section-title">Otras líneas de trabajo</h2>
             </div>
-            <div class="space-y-3" style="display:flex;flex-wrap:wrap;gap:0.5rem">
+            <div class="space-y-3 reveal-up" style="display:flex;flex-wrap:wrap;gap:0.5rem">
                 <span class="pill">Apoyo a mujeres en situación de abandono</span>
                 <span class="pill">Talleres de emprendimiento</span>
                 <span class="pill">Convenios con entidades de recreación</span>
@@ -244,7 +245,7 @@
     {{-- Historia Destacada --}}
     <section class="section-padding band-gray">
         <div class="container">
-            <div class="historias-grid">
+            <div class="historias-grid reveal-up">
                 <div>
                     <p class="section-kicker">Testimonios</p>
                     <h3 class="section-title mb-3">Historias de Impacto</h3>

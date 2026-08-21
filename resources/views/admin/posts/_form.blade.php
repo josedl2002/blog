@@ -74,7 +74,7 @@
                                    class="h-5 w-5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500">
                             <span class="text-sm font-semibold text-slate-700">Destacado en portada</span>
                         </label>
-                        <p class="pl-8 text-xs text-slate-400">Aparece en el carrusel «Últimas noticias» de la portada. Solo se muestra si el post pertenece a la categoría Noticias.</p>
+                        <p class="pl-8 text-xs text-slate-400">Aparece en el carrusel «Últimas noticias» de la portada.</p>
                     </div>
 
                     <div class="md:col-span-2">

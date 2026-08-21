@@ -19,7 +19,7 @@
     {{-- Formulario de Suscripción --}}
     <section class="bg-muted section-padding">
         <div class="container">
-            <div class="max-w-md mx-auto">
+                <div class="max-w-md mx-auto reveal-up">
                 <h2 class="section-title mb-2">Mantente al día</h2>
                 <p class="text-text-muted mb-6">Recibe nuestras noticias e historias directamente en tu correo.</p>
                 @php
@@ -28,7 +28,7 @@
 
                 <!-- Botón Desplegable Contáctanos Aquí (100% Tailwind) -->
                 <button type="button" id="contact-toggle-btn" aria-expanded="{{ $isFormOpen ? 'true' : 'false' }}" aria-controls="contact-form-wrapper"
-                        class="{{ $isFormOpen ? 'hidden ' : '' }}w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-3 min-h-[44px] rounded-lg bg-[#FF2187] hover:bg-[#E01B74] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#353994] transition-all duration-200 cursor-pointer">
+                        class="{{ $isFormOpen ? 'hidden ' : '' }}w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-6 py-3 min-h-[44px] rounded-lg bg-[#F42B87] hover:bg-[#D6006E] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#353994] transition-all duration-200 cursor-pointer">
                     <span>Contáctanos aquí</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -108,7 +108,7 @@
     {{-- Sedes --}}
     <section class="section-padding">
         <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-up">
                 <div>
                     <h3 class="section-title mb-4">Nuestras Sedes</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -132,7 +132,7 @@
                 </div>
                 <div>
                     <h3 class="section-title mb-4">Convocatorias Abiertas</h3>
-                    <div class="space-y-3">
+                    <div class="space-y-3 reveal-up">
                         <div class="pill pill-secondary">Coordinador pedagógico - ABIERTA</div>
                         <div class="pill pill-secondary">Docente de arte - ABIERTA</div>
                         <div class="pill pill-closed">Nutricionista - CERRADA</div>

@@ -10,11 +10,12 @@
                 <div class="regala-flyer-media">
                     <img src="{{ asset('IMG/donaciones.jpeg') }}"
                          alt="Donación de útiles escolares"
+                         width="1200" height="800"
                          class="regala-flyer-image"
                          loading="lazy">
                 </div>
 
-                <div class="regala-flyer-content">
+                <div class="regala-flyer-content reveal-up">
                     <h1 class="regala-flyer-title">
                         <span class="regala-hand">Regala</span>
                         <span class="regala-accent">Oportunidades</span>
@@ -46,7 +47,7 @@
 
         <div class="regala-flyer-strip">
             <div class="container">
-                <div class="regala-flyer-strip-inner">
+                <div class="regala-flyer-strip-inner reveal-up">
                     <span>315 460 8781 · 304 102 2251</span>
                     <span>@fundaciongetsemani</span>
                 </div>
