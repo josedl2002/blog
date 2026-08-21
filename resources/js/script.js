@@ -199,7 +199,7 @@ function initCompanyToggle() {
     toggle.addEventListener('change', updateState);
 }
 
-function initMobileNav() {
+/*function initMobileNav() {
     const toggle = document.getElementById('navToggle');
     const menu = document.getElementById('mainNav');
     if (!toggle || !menu) return;
@@ -225,7 +225,7 @@ function initMobileNav() {
     window.addEventListener('resize', function() {
         if (window.innerWidth > 768) setOpen(false);
     });
-}
+}*/
 
 function initLocationMap() {
     if (!document.getElementById('map')) return;
