@@ -13,7 +13,7 @@
             {{-- Información básica --}}
             <section aria-labelledby="heading-basica">
                 <div class="mb-4 flex items-center gap-3">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#009637]/10 text-[#009637]">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </span>
                     <div>
@@ -26,12 +26,12 @@
                     <div class="md:col-span-2">
                         <label for="title" class="mb-1.5 block text-sm font-semibold text-slate-700">Título <span class="text-red-500">*</span></label>
                         <input type="text" id="title" name="title" value="{{ old('title', $post?->title) }}"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                         @if ($post?->slug)
                             <p class="mt-1 text-xs text-slate-400">URL actual: <span class="font-medium text-slate-500">/{{ $post->slug }}</span></p>
                         @else
                             <p class="mt-1 text-xs text-slate-400">
-                                URL: <span id="slug-preview" class="hidden font-medium text-emerald-600"></span>
+                                URL: <span id="slug-preview" class="hidden font-medium text-[#009637]"></span>
                                 <span id="slug-hint" class="text-slate-400">El slug se genera automáticamente desde el título.</span>
                             </p>
                         @endif
@@ -42,7 +42,7 @@
                         <label for="author" class="mb-1.5 block text-sm font-semibold text-slate-700">Autor (opcional)</label>
                         <input type="text" id="author" name="author" value="{{ old('author', $post?->author) }}"
                                placeholder="Ej: Equipo de Comunicaciones"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                         <p class="mt-1 text-xs text-slate-400">Se muestra junto a la fecha de publicación.</p>
                         @error('author') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -50,7 +50,7 @@
                     <div>
                         <label for="category_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Categoría <span class="text-red-500">*</span></label>
                         <select id="category_id" name="category_id"
-                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                             <option value="">Selecciona una categoría</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected(old('category_id', $post?->category_id) == $category->id)>
@@ -65,13 +65,13 @@
                         <label class="inline-flex cursor-pointer items-center gap-3">
                             <input type="checkbox" name="is_active" value="1"
                                    @checked(old('is_active', $post?->is_active ?? true))
-                                   class="h-5 w-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                                   class="h-5 w-5 rounded border-slate-300 text-[#009637] focus:ring-[#009637]">
                             <span class="text-sm font-semibold text-slate-700">Post activo (visible en el blog)</span>
                         </label>
                         <label class="inline-flex cursor-pointer items-center gap-3">
                             <input type="checkbox" name="is_featured" value="1"
                                    @checked(old('is_featured', $post?->is_featured ?? false))
-                                   class="h-5 w-5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500">
+                                   class="h-5 w-5 rounded border-slate-300 text-[#353994] focus:ring-[#353994]">
                             <span class="text-sm font-semibold text-slate-700">Destacado en portada</span>
                         </label>
                         <p class="pl-8 text-xs text-slate-400">Aparece en el carrusel «Últimas noticias» de la portada.</p>
@@ -83,7 +83,7 @@
                         </label>
                         <input type="datetime-local" id="published_at" name="published_at"
                                value="{{ old('published_at', $post?->published_at?->format('Y-m-d\TH:i')) }}"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                         <p class="mt-1 text-xs text-slate-400">Si se deja vacío se usa la fecha actual.</p>
                         @error('published_at') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -92,7 +92,7 @@
                         <label for="excerpt" class="mb-1.5 block text-sm font-semibold text-slate-700">Extracto <span class="text-red-500">*</span></label>
                         <input type="text" id="excerpt" name="excerpt" value="{{ old('excerpt', $post?->excerpt) }}" maxlength="255"
                                placeholder="Resumen corto que se muestra en la tarjeta del blog"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                         <div class="mt-1 flex items-center justify-between gap-4">
                             <p class="text-xs text-slate-400">Resumen corto que se muestra en la tarjeta del blog.</p>
                             <span id="excerpt-count" class="text-xs font-semibold text-slate-400"></span>
@@ -103,7 +103,7 @@
                     <div class="md:col-span-2">
                         <label for="content" class="mb-1.5 block text-sm font-semibold text-slate-700">Contenido <span class="text-red-500">*</span></label>
                         <textarea id="content" name="content" rows="10"
-                                  class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">{{ old('content', $post?->content) }}</textarea>
+                                  class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">{{ old('content', $post?->content) }}</textarea>
                         <p class="mt-1 text-xs text-slate-400">Puedes usar HTML básico (párrafos, encabezados, listas e imágenes).</p>
                         @error('content') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -113,7 +113,7 @@
             {{-- Imágenes --}}
             <section aria-labelledby="heading-imagenes">
                 <div class="mb-4 flex items-center gap-3">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#009637]/10 text-[#009637]">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </span>
                     <div>
@@ -132,7 +132,7 @@
                         @endif
                         <div id="cover-preview" class="mb-3 hidden"></div>
                         <input type="file" id="cover_image" name="cover_image" accept="image/jpeg,image/png,image/webp"
-                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700">
+                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-[#009637] file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-[#007D2E]">
                         <p class="mt-1 text-xs text-slate-400">JPG, PNG o WEBP. Máximo 2 MB.</p>
                         @error('cover_image') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -140,7 +140,7 @@
                     <div>
                         <label for="gallery" class="mb-1.5 block text-sm font-semibold text-slate-700">Galería de imágenes</label>
                         <input type="file" id="gallery" name="gallery[]" multiple accept="image/jpeg,image/png,image/webp"
-                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700">
+                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-[#009637] file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-[#007D2E]">
                         <p class="mt-1 text-xs text-slate-400">Puedes seleccionar varias imágenes. JPG, PNG o WEBP, máximo 2 MB cada una.</p>
                         @error('gallery.*') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
 
@@ -173,7 +173,7 @@
             {{-- Video --}}
             <section aria-labelledby="heading-video">
                 <div class="mb-4 flex items-center gap-3">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#009637]/10 text-[#009637]">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     </span>
                     <div>
@@ -187,13 +187,13 @@
                         <label class="inline-flex cursor-pointer items-center gap-2">
                             <input type="radio" name="video_type" value="youtube"
                                    @checked(old('video_type', $post?->video_type) === 'youtube')
-                                   onchange="toggleVideo()" class="h-4 w-4 text-emerald-600 focus:ring-emerald-500">
+                                   onchange="toggleVideo()" class="h-4 w-4 text-[#009637] focus:ring-[#009637]">
                             <span class="text-sm font-medium text-slate-700">Link de YouTube</span>
                         </label>
                         <label class="inline-flex cursor-pointer items-center gap-2">
                             <input type="radio" name="video_type" value="file"
                                    @checked(old('video_type', $post?->video_type) === 'file')
-                                   onchange="toggleVideo()" class="h-4 w-4 text-emerald-600 focus:ring-emerald-500">
+                                   onchange="toggleVideo()" class="h-4 w-4 text-[#009637] focus:ring-[#009637]">
                             <span class="text-sm font-medium text-slate-700">Subir archivo</span>
                         </label>
                     </div>
@@ -217,13 +217,13 @@
                     <div id="video-youtube" class="hidden">
                         <input type="url" id="video_url" name="video_url" value="{{ old('video_url', $post?->video_url) }}"
                                placeholder="https://www.youtube.com/watch?v=..."
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-[#009637] focus:outline-none focus:ring-2 focus:ring-[#009637]/20">
                         @error('video_url') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
 
                     <div id="video-file" class="hidden">
                         <input type="file" id="video_file" name="video_file" accept="video/mp4,video/webm"
-                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700">
+                               class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-[#009637] file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-[#007D2E]">
                         <p class="mt-1 text-xs text-slate-400">MP4 o WEBM. Máximo 50 MB.@if ($post?->video_path) Deja vacío para mantener el video actual.@endif</p>
                         @error('video_file') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -238,7 +238,7 @@
                 Cancelar
             </a>
             <button type="submit"
-                    class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                    class="inline-flex items-center gap-2 rounded-lg bg-[#009637] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#007D2E]">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 {{ $submitLabel }}
             </button>

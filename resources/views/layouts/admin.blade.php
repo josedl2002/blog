@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="icon" type="image/svg+xml" href="{{ url('favicon.svg') }}">
+        <meta name="theme-color" content="#353994">
         <title>@yield('title', 'Administración') — Fundación Getsemaní</title>
         @vite(['resources/css/app.css', 'resources/js/admin.js'])
     </head>
@@ -26,7 +27,7 @@
                     <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Contenido</p>
                     <a href="{{ route('admin.posts.index') }}"
                        aria-current="{{ request()->routeIs('admin.posts.*') ? 'page' : 'false' }}"
-                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.posts.*') ? 'bg-emerald-600 text-white' : 'hover:bg-slate-800' }}">
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.posts.*') ? 'bg-[#009637] text-white' : 'hover:bg-slate-800' }}">
                         <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
@@ -34,7 +35,7 @@
                     </a>
                     <a href="{{ route('admin.categories.index') }}"
                        aria-current="{{ request()->routeIs('admin.categories.*') ? 'page' : 'false' }}"
-                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.categories.*') ? 'bg-emerald-600 text-white' : 'hover:bg-slate-800' }}">
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.categories.*') ? 'bg-[#009637] text-white' : 'hover:bg-slate-800' }}">
                         <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                         </svg>
@@ -66,9 +67,9 @@
 
                 <main class="p-8">
                     @if (session('success'))
-                        <div class="admin-alert mb-6 flex items-center justify-between gap-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+                        <div class="admin-alert mb-6 flex items-center justify-between gap-4 rounded-lg border border-[#009637]/20 bg-[#009637]/10 px-4 py-3 text-sm text-[#007D2E]" role="status">
                             <span>{{ session('success') }}</span>
-                            <button type="button" class="admin-alert-close flex-shrink-0 text-emerald-500 transition hover:text-emerald-800" aria-label="Cerrar notificación">
+                            <button type="button" class="admin-alert-close flex-shrink-0 text-[#009637] transition hover:text-[#007D2E]" aria-label="Cerrar notificación">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>
