@@ -20,7 +20,6 @@
                 </figure>
 
                 <div class="about-content">
-                    <span class="badge-pill">Sobre Nosotros</span>
                     <h1>Una fundación que transforma vidas</h1>
                     <p class="about-lead">
                         Somos una organización dedicada a la educación y el desarrollo comunitario en las comunidades más vulnerables de Colombia. Desde hace más de una década, trabajamos para garantizar acceso a una educación de calidad y proyectos de nutrición integral.
