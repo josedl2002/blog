@@ -36,7 +36,7 @@
                                     <td align="center">
                                         <img src="{{ asset('logo/logo-principal.png') }}" alt="Fundación Getsemaní" width="140" style="display: block; margin: 0 auto 12px; max-width: 140px; height: auto;">
                                         <h1 style="color: #FFFFFF; font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.5px;">Fundación Getsemaní</h1>
-                                        <p style="color: #FFC500; font-size: 13px; margin: 4px 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Educación y Transformación Social</p>
+                                        <p style="color: #FFC501; font-size: 13px; margin: 4px 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Educación y Transformación Social</p>
                                     </td>
                                 </tr>
                             </table>
@@ -112,7 +112,7 @@
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td align="center" style="padding: 10px 0 20px;">
-                                        <a href="{{ url('/') }}" target="_blank" style="display: inline-block; background-color: #FF2187; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; padding: 13px 32px; border-radius: 8px; box-shadow: 0 3px 8px rgba(255, 33, 135, 0.35);">
+                                        <a href="{{ url('/') }}" target="_blank" style="display: inline-block; background-color: #F42B87; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; padding: 13px 32px; border-radius: 8px; box-shadow: 0 3px 8px rgba(244, 43, 135, 0.35);">
                                             Visitar Nuestro Sitio Web
                                         </a>
                                     </td>

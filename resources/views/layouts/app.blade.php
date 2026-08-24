@@ -8,6 +8,8 @@
         <title>@yield('title', 'Fundación Getsemaní')</title>
 
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+        <meta name="theme-color" content="#353994">
         <link rel="canonical" href="{{ url()->current() }}">
 
         <meta property="og:site_name" content="Fundación Getsemaní">
@@ -39,7 +41,7 @@
             <nav class="navbar container" aria-label="Navegación principal">
                 <a href="{{ route('home') }}" class="brand" aria-label="Fundación Getsemaní — inicio">
                     <img src="{{ asset('logo/logo-principal.png') }}"
-                         alt="Fundación Getsemaní"
+                         alt="Logotipo Fundación Getsemaní"
                          class="brand-logo">
                     <span class="brand-name">Fundación Getsemaní</span>
                 </a>
@@ -78,7 +80,7 @@
                     <div class="footer-col footer-col--brand">
                         <div class="footer-brand-row">
                             <img src="{{ asset('logo/logo-principal.png') }}"
-                                 alt="Fundación Getsemaní"
+                                 alt="Logotipo Fundación Getsemaní"
                                  class="footer-logo">
                             <span class="footer-brand-name">Fundación Getsemaní</span>
                         </div>
@@ -128,5 +130,9 @@
                 </div>
             </div>
         </footer>
+
+        <button type="button" class="back-to-top" aria-label="Volver arriba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
     </body>
 </html>

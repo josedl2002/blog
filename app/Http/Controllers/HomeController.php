@@ -8,13 +8,12 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     /**
-     * Display the home page with the featured news from the "Noticias" category.
+     * Display the home page with the featured posts in the news carousel.
      */
     public function index(): View
     {
         $news = Post::published()
             ->with('category')
-            ->whereHas('category', fn ($query) => $query->where('slug', 'noticias'))
             ->where('is_featured', true)
             ->latest('published_at')
             ->limit(6)
@@ -23,7 +22,6 @@ class HomeController extends Controller
         if ($news->isEmpty()) {
             $news = Post::published()
                 ->with('category')
-                ->whereHas('category', fn ($query) => $query->where('slug', 'noticias'))
                 ->latest('published_at')
                 ->limit(6)
                 ->get();

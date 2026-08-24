@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactValidation();
     initHomeNewsCarousel();
     initNewsletter();
+    initScrollReveal();
+    initBackToTop();
 
     if (document.getElementById('contacto-success-flag')) {
         showContactSuccess();
@@ -470,6 +472,50 @@ function initHomeNewsCarousel() {
 
     if (maxScroll() <= 0 && prev) prev.disabled = true;
     if (next && maxScroll() <= 0) next.disabled = true;
+}
+
+// Revelado de secciones al hacer scroll (sin librerías)
+function initScrollReveal() {
+    const els = document.querySelectorAll('.reveal-up');
+    if (!els.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    els.forEach(function(el) { observer.observe(el); });
+}
+
+// Botón "volver arriba" + sombra del header al hacer scroll
+function initBackToTop() {
+    const btn = document.querySelector('.back-to-top');
+    if (!btn) return;
+
+    const onScroll = function() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        btn.classList.toggle('is-visible', y > 500);
+        const header = document.querySelector('.site-header');
+        if (header) header.classList.toggle('is-scrolled', y > 10);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    btn.addEventListener('click', function() {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
 }
 
 // Suscripción al newsletter (AJAX, sin recargar)

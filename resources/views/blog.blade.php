@@ -19,7 +19,7 @@
     {{-- Grilla de Artículos (reactiva: paginación y filtro vía AJAX) --}}
     <section class="news-section band-gray" style="padding-top: var(--spacing-section); padding-bottom: calc(var(--spacing-section) / 2)">
         <div class="container">
-            <div id="blog-posts" aria-live="polite">
+                <div id="blog-posts" class="reveal-up" aria-live="polite">
                 @include('blog.partials.posts-grid', [
                     'posts' => $posts,
                     'categories' => $categories,

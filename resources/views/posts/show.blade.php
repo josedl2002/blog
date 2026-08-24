@@ -43,7 +43,7 @@
 
                 {{-- Imagen de portada --}}
                 <figure class="post-cover">
-                    <img src="{{ $post->coverImageUrl() }}" alt="{{ $post->title }}">
+                    <img src="{{ $post->coverImageUrl() }}" alt="{{ $post->title }}" width="1200" height="800">
                 </figure>
 
                 {{-- Video --}}
@@ -67,7 +67,7 @@
                 </div>
 
                 {{-- Compartir --}}
-                <div class="post-share">
+                <div class="post-share reveal-up">
                     <span class="post-share-label">Comparte esta historia</span>
                     <div class="post-share-links">
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
@@ -93,12 +93,12 @@
 
                 {{-- Galería --}}
                 @if ($post->images->isNotEmpty())
-                    <div class="post-gallery">
+                    <div class="post-gallery reveal-up">
                         <h2 class="section-title mb-4">Galería</h2>
-                        <div class="news-grid">
+                <div class="news-grid reveal-up">
                             @foreach ($post->images as $image)
                                 <figure class="post-gallery-item">
-                                    <img src="{{ $post->imageUrl($image->image) }}" alt="{{ $post->title }}" loading="lazy">
+                                    <img src="{{ $post->imageUrl($image->image) }}" alt="{{ $post->title }}" width="1200" height="800" loading="lazy">
                                 </figure>
                             @endforeach
                         </div>
@@ -116,7 +116,7 @@
     @if ($relatedPosts->isNotEmpty())
         <section class="news-section bg-muted band-blue" style="padding-top: var(--spacing-section); padding-bottom: var(--spacing-section)">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal-up">
                     <p class="section-kicker">Sigue leyendo</p>
                     <h2 class="section-title">Artículos relacionados</h2>
                 </div>
@@ -126,6 +126,7 @@
                             <figure class="news-media">
                                 <img src="{{ $related->coverImageUrl() }}"
                                      alt="{{ $related->title }}"
+                                     width="1200" height="800"
                                      loading="lazy"
                                      class="news-image">
                                 @if ($related->category)

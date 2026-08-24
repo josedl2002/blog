@@ -31,17 +31,18 @@ class HomeCarouselTest extends TestCase
         ]);
     }
 
-    public function test_carousel_only_shows_featured_posts_from_noticias_category(): void
+    public function test_carousel_shows_featured_posts_of_any_category(): void
     {
         $this->makePost('noticias', 'Noticia destacada', true);
-        $this->makePost('noticias', 'Noticia sin destacar', false);
         $this->makePost('proyectos', 'Proyecto destacado', true);
+        $this->makePost('noticias', 'Noticia sin destacar', false);
 
         $response = $this->get(route('home'));
 
-        $response->assertOk()->assertSee('Noticia destacada');
-        $response->assertDontSee('Noticia sin destacar');
-        $response->assertDontSee('Proyecto destacado');
+        $response->assertOk()
+            ->assertSee('Noticia destacada')
+            ->assertSee('Proyecto destacado')
+            ->assertDontSee('Noticia sin destacar');
     }
 
     public function test_carousel_cannot_show_unpublished_featured_posts(): void
@@ -51,24 +52,25 @@ class HomeCarouselTest extends TestCase
         $this->get(route('home'))->assertDontSee('Noticia oculta');
     }
 
-    public function test_carousel_falls_back_to_latest_noticias_when_no_featured(): void
+    public function test_carousel_falls_back_to_latest_posts_when_no_featured(): void
     {
-        $this->makePost('noticias', 'Noticia reciente sin destacar', false);
-        $this->makePost('noticias', 'Noticia antigua sin destacar', false, true);
-        Post::where('title', 'Noticia reciente sin destacar')->update(['published_at' => now()->subDay()]);
+        $this->makePost('noticias', 'Noticia reciente', false);
+        $this->makePost('proyectos', 'Proyecto reciente', false);
 
         $response = $this->get(route('home'));
 
-        $response->assertOk()->assertSee('Noticia reciente sin destacar');
+        $response->assertOk()
+            ->assertSee('Noticia reciente')
+            ->assertSee('Proyecto reciente');
     }
 
-    public function test_carousel_is_empty_when_there_are_no_noticias_posts(): void
+    public function test_carousel_is_empty_when_there_are_no_published_posts(): void
     {
-        $this->makePost('proyectos', 'Solo proyecto', true);
+        $this->makePost('proyectos', 'Solo proyecto oculto', true, false);
 
         $response = $this->get(route('home'));
 
-        $response->assertOk()->assertDontSee('Solo proyecto')
+        $response->assertOk()->assertDontSee('Solo proyecto oculto')
             ->assertSee('Pronto publicaremos nuestras historias');
     }
 }
