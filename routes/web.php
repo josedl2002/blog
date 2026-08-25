@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ContactoController as AdminContactoController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\PostController;
@@ -45,6 +46,13 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class)
             ->except(['show', 'create', 'edit'])
             ->names('admin.categories');
+
+        Route::resource('contactos', AdminContactoController::class)
+            ->only(['index', 'destroy'])
+            ->names('admin.contactos');
+
+        Route::post('/contactos/{contacto}/toggle-leido', [AdminContactoController::class, 'toggleLeido'])
+            ->name('admin.contactos.toggle-leido');
     });
 });
 

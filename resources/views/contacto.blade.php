@@ -113,20 +113,16 @@
                     <h3 class="section-title mb-4">Nuestras Sedes</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sede-card">
-                            <h4>Antioquia</h4>
-                            <p>Encargado: María Pérez</p>
+                            <h4>Centro Buenaventura</h4>
+                            <p>Encargado: Yajaira Orobio</p>
                         </div>
                         <div class="sede-card">
-                            <h4>Quibdó</h4>
-                            <p>Encargado: Juan Torres</p>
+                            <h4>Gamboa Buenaventura</h4>
+                            <p>Encargado: Luz Mary Ibarguen</p>
                         </div>
                         <div class="sede-card">
-                            <h4>La Guajira</h4>
-                            <p>Encargado: Ana Gómez</p>
-                        </div>
-                        <div class="sede-card">
-                            <h4>Córdoba</h4>
-                            <p>Encargado: Luis Díaz</p>
+                            <h4>Principal Valle</h4>
+                            <p>Encargado: Ruth Ruíz</p>
                         </div>
                     </div>
                 </div>
