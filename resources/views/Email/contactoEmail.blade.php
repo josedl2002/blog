@@ -34,7 +34,6 @@
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td align="center">
-                                        <img src="{{ asset('logo/logo-principal.png') }}" alt="Fundación Getsemaní" width="140" style="display: block; margin: 0 auto 12px; max-width: 140px; height: auto;">
                                         <h1 style="color: #FFFFFF; font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.5px;">Fundación Getsemaní</h1>
                                         <p style="color: #FFC501; font-size: 13px; margin: 4px 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Educación y Transformación Social</p>
                                     </td>
@@ -96,7 +95,7 @@
                                 <tr>
                                     <td style="padding: 18px 20px;">
                                         <h4 style="color: #007D2E; font-size: 14px; font-weight: 700; margin: 0 0 8px;">
-                                            📍 Canales de atención de prueba:
+                                            📍 Canales de atención:
                                         </h4>
                                         <p style="color: #374151; font-size: 13px; line-height: 1.6; margin: 0;">
                                             <strong>Dirección:</strong> Calle 2a # 6-52 Calle la Virgen, Buenaventura, Valle del Cauca<br>
