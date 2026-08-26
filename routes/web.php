@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\HomeController;
@@ -45,6 +46,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class)
             ->except(['show', 'create', 'edit'])
             ->names('admin.categories');
+
+        Route::get('password', [AdminUserController::class, 'edit'])
+            ->name('admin.password.edit');
+        Route::put('password', [AdminUserController::class, 'update'])
+            ->name('admin.password.update');
     });
 });
 

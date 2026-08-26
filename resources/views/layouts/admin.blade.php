@@ -41,6 +41,16 @@
                         </svg>
                         Categorías
                     </a>
+
+                    <p class="px-3 pb-2 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Cuenta</p>
+                    <a href="{{ route('admin.password.edit') }}"
+                       aria-current="{{ request()->routeIs('admin.password.*') ? 'page' : 'false' }}"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.password.*') ? 'bg-[#009637] text-white' : 'text-slate-400 hover:bg-slate-800' }}">
+                        <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-1.5 0h12a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5h-12a1.5 1.5 0 01-1.5-1.5v-6a1.5 1.5 0 011.5-1.5z"/>
+                        </svg>
+                        Cambiar contraseña
+                    </a>
                 </nav>
 
                 <div class="border-t border-slate-800 px-3 py-4">
