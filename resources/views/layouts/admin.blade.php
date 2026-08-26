@@ -7,7 +7,7 @@
         <link rel="icon" type="image/svg+xml" href="{{ url('favicon.svg') }}">
         <meta name="theme-color" content="#353994">
         <title>@yield('title', 'Administración') — Fundación Getsemaní</title>
-        @vite(['resources/css/app.css', 'resources/js/admin.js'])
+        @vite(['resources/css/app.css', 'resources/js/admin.js', 'resources/js/script.js'])
     </head>
     <body class="bg-slate-100 text-slate-900 antialiased">
         <div class="flex min-h-screen">
