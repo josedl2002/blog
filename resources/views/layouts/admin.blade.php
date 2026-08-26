@@ -12,15 +12,24 @@
     <body class="bg-slate-100 text-slate-900 antialiased">
         <div class="flex min-h-screen">
             {{-- Sidebar --}}
-            <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-200">
-                <div class="flex items-center gap-3 border-b border-slate-800 px-5 py-5">
-                    <img src="{{ asset('logo/logo-principal.png') }}"
-                         alt="Logotipo Fundación Getsemaní"
-                         class="h-10 w-auto rounded-md bg-white p-1">
-                    <div class="leading-tight">
-                        <strong class="block text-sm text-white">Getsemaní</strong>
-                        <small class="text-xs text-slate-400">Panel de administración</small>
+            <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-200 overflow-y-auto -translate-x-full transition-transform duration-200 ease-in-out md:translate-x-0">
+                <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-5">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset('logo/logo-principal.png') }}"
+                             alt="Logotipo Fundación Getsemaní"
+                             class="h-10 w-auto rounded-md bg-white p-1">
+                        <div class="leading-tight">
+                            <strong class="block text-sm text-white">Getsemaní</strong>
+                            <small class="text-xs text-slate-400">Panel de administración</small>
+                        </div>
                     </div>
+                    <button type="button" id="adminSidebarClose"
+                            class="md:hidden flex-shrink-0 rounded-lg p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                            aria-label="Cerrar menú">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <nav class="flex-1 space-y-1 px-3 py-4" aria-label="Navegación del panel">
@@ -78,9 +87,18 @@
                 </div>
             </aside>
 
+            <div id="adminSidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/50 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+
             {{-- Contenido --}}
-            <div class="ml-64 flex-1">
+            <div class="ml-0 flex-1 md:ml-64">
                 <header class="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-8 py-4 backdrop-blur">
+                    <button type="button" id="adminSidebarToggle"
+                            class="md:hidden mr-1 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                            aria-label="Abrir menú" aria-expanded="false" aria-controls="adminSidebar">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
                     <div>
                         <h1 class="text-lg font-semibold text-slate-800">
                             @yield('header', 'Administración')
