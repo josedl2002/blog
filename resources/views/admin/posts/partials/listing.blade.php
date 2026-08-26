@@ -96,7 +96,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($posts as $post)
                         <tr class="transition hover:bg-slate-50">
-                            <td class="px-4 py-3">
+                            <td data-label="Post" class="px-4 py-3">
                                 <div class="flex items-center gap-3">
                                     <div class="relative flex-shrink-0">
                                         <img src="{{ $post->coverImageUrl() }}"
@@ -115,15 +115,15 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-4 py-3">
+                            <td data-label="Categoría" class="px-4 py-3">
                                 <span class="inline-flex rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
                                     {{ $post->category?->name ?? 'Sin categoría' }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-slate-600">
+                            <td data-label="Fecha" class="px-4 py-3 text-slate-600">
                                 {{ $post->published_at?->translatedFormat('d M Y') ?? 'Sin publicar' }}
                             </td>
-                            <td class="px-4 py-3">
+                            <td data-label="Estado" class="px-4 py-3">
                                 <div class="flex items-center gap-1.5">
                                     @if ($post->is_active)
                                         <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -143,7 +143,7 @@
                                     @endif
                                 </div>
                             </td>
-                            <td class="px-4 py-3">
+                            <td data-label="Acciones" class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">
                                     <form action="{{ route('admin.posts.toggle', $post) }}" method="POST" class="js-admin-toggle">
                                         @csrf

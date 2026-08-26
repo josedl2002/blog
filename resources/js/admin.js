@@ -7,7 +7,76 @@ document.addEventListener('DOMContentLoaded', function () {
     initAlerts();
     initAdminPosts();
     initAdminContactos();
+    initSidebar();
 });
+
+// Sidebar responsive (off-canvas en móvil, fija en md+)
+function initSidebar() {
+    const toggle = document.getElementById('adminSidebarToggle');
+    const sidebar = document.getElementById('adminSidebar');
+    const backdrop = document.getElementById('adminSidebarBackdrop');
+    const closeBtn = document.getElementById('adminSidebarClose');
+    if (!toggle || !sidebar || !backdrop) return;
+
+    const isMobile = function () {
+        return window.innerWidth < 768;
+    };
+
+    const setOpen = function (open) {
+        sidebar.classList.toggle('translate-x-0', open);
+        sidebar.classList.toggle('-translate-x-full', !open);
+        sidebar.setAttribute('aria-hidden', (!open && isMobile()) ? 'true' : 'false');
+        sidebar.toggleAttribute('inert', !open && isMobile());
+        backdrop.classList.toggle('opacity-100', open);
+        backdrop.classList.toggle('pointer-events-auto', open);
+        backdrop.classList.toggle('opacity-0', !open);
+        backdrop.classList.toggle('pointer-events-none', !open);
+        document.body.classList.toggle('overflow-hidden', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+
+        if (open && closeBtn) {
+            closeBtn.focus();
+        } else if (!open) {
+            toggle.focus();
+        }
+    };
+
+    sidebar.setAttribute('aria-hidden', isMobile() ? 'true' : 'false');
+    sidebar.toggleAttribute('inert', isMobile());
+
+    toggle.addEventListener('click', function () {
+        setOpen(!sidebar.classList.contains('translate-x-0'));
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            setOpen(false);
+        });
+    }
+
+    backdrop.addEventListener('click', function () {
+        setOpen(false);
+    });
+
+    sidebar.addEventListener('click', function (event) {
+        if (event.target.closest('a')) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth >= 768) {
+            setOpen(false);
+        }
+    });
+}
 
 // Previsualización en vivo de la imagen de portada
 function initCoverPreview() {

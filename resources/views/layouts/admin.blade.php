@@ -7,20 +7,29 @@
         <link rel="icon" type="image/svg+xml" href="{{ url('favicon.svg') }}">
         <meta name="theme-color" content="#353994">
         <title>@yield('title', 'Administración') — Fundación Getsemaní</title>
-        @vite(['resources/css/app.css', 'resources/js/admin.js'])
+        @vite(['resources/css/app.css', 'resources/js/admin.js', 'resources/js/script.js'])
     </head>
     <body class="bg-slate-100 text-slate-900 antialiased">
         <div class="flex min-h-screen">
             {{-- Sidebar --}}
-            <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-200">
-                <div class="flex items-center gap-3 border-b border-slate-800 px-5 py-5">
-                    <img src="{{ asset('logo/logo-principal.png') }}"
-                         alt="Logotipo Fundación Getsemaní"
-                         class="h-10 w-auto rounded-md bg-white p-1">
-                    <div class="leading-tight">
-                        <strong class="block text-sm text-white">Getsemaní</strong>
-                        <small class="text-xs text-slate-400">Panel de administración</small>
+            <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-200 overflow-y-auto -translate-x-full transition-transform duration-200 ease-in-out md:translate-x-0">
+                <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-5">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset('logo/logo-principal.png') }}"
+                             alt="Logotipo Fundación Getsemaní"
+                             class="h-10 w-auto rounded-md bg-white p-1">
+                        <div class="leading-tight">
+                            <strong class="block text-sm text-white">Getsemaní</strong>
+                            <small class="text-xs text-slate-400">Panel de administración</small>
+                        </div>
                     </div>
+                    <button type="button" id="adminSidebarClose"
+                            class="md:hidden flex-shrink-0 rounded-lg p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                            aria-label="Cerrar menú">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <nav class="flex-1 space-y-1 px-3 py-4" aria-label="Navegación del panel">
@@ -49,9 +58,19 @@
                         </svg>
                         Contactos
                     </a>
+                    <p class="px-3 pb-2 pt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Cuenta</p>
+                    <a href="{{ route('admin.password.edit') }}"
+                       aria-current="{{ request()->routeIs('admin.password.*') ? 'page' : 'false' }}"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.password.*') ? 'bg-[#009637] text-white' : 'text-slate-400 hover:bg-slate-800' }}">
+                        <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-1.5 0h12a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5h-12a1.5 1.5 0 01-1.5-1.5v-6a1.5 1.5 0 011.5-1.5z"/>
+                        </svg>
+                        Cambiar contraseña
+                    </a>
+
                 </nav>
 
-                <div class="border-t border-slate-800 px-3 py-4">
+                <div class="px-3 py-2">
                     <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800">
                         <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -60,17 +79,45 @@
                         Ver sitio
                     </a>
                 </div>
+
+                <div class="border-t border-slate-800 px-3 py-4">
+                    <form method="POST" action="{{ route('logout') }}" class="mt-1">
+                        @csrf
+                        <button type="submit"
+                                class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
+                                aria-label="Cerrar sesión">
+                            <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+                            </svg>
+                            Cerrar sesión
+                        </button>
+                    </form>
+                </div>
             </aside>
 
+            <div id="adminSidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/50 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+
             {{-- Contenido --}}
-            <div class="ml-64 flex-1">
-                <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-8 py-4 backdrop-blur">
-                    <h1 class="text-lg font-semibold text-slate-800">
-                        @yield('header', 'Administración')
-                    </h1>
-                    <p class="text-sm text-slate-500">
-                        @yield('header_sub')
-                    </p>
+            <div class="ml-0 flex-1 md:ml-64">
+                <header class="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-8 py-4 backdrop-blur">
+                    <button type="button" id="adminSidebarToggle"
+                            class="md:hidden mr-1 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                            aria-label="Abrir menú" aria-expanded="false" aria-controls="adminSidebar">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 class="text-lg font-semibold text-slate-800">
+                            @yield('header', 'Administración')
+                        </h1>
+                        <p class="text-sm text-slate-500">
+                            @yield('header_sub')
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        @yield('header_actions')
+                    </div>
                 </header>
 
                 <main class="p-8">

@@ -55,6 +55,10 @@
                     @guest
                         <a href="{{ route('login') }}" class="nav-link nav-auth {{ request()->routeIs('login') ? 'active' : '' }}">Iniciar sesión</a>
                     @else
+                        <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary btn-nav-cta" aria-label="Volver al panel de administración">
+                            Volver al panel
+                        </a>
+
                         <form method="POST" action="{{ route('logout') }}" class="nav-logout">
                             @csrf
                             <button type="submit" class="btn btn-outline btn-nav-cta">Cerrar sesión</button>
