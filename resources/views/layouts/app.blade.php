@@ -118,11 +118,6 @@
                                     <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
                                 </a>
                             </li>
-                            <li>
-                                <a href="https://www.fundaciongetsemani.com" rel="noopener" aria-label="Sitio web de la fundación" target="_blank">
-                                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm7.93 8.5h-3.2a15.9 15.9 0 00-1.34-3.94 8.03 8.03 0 014.54 3.94zM12 4.1c.98 1.28 1.82 2.83 2.44 4.4H9.56c.62-1.57 1.46-3.12 2.44-4.4zM4.07 10.5h3.2c-.3 1.24-.47 2.58-.47 4s.17 2.76.47 4h-3.2a8.04 8.04 0 010-8zm1.6 9.5h3.06c.75 2.17 1.8 3.78 3.27 4.55A8 8 0 015.67 20zm4.9 0h2.86c-.87 1.56-1.6 2.57-2.43 3.56-.83-.99-1.56-2-2.43-3.56zm4.86 4.55c1.47-.77 2.52-2.38 3.27-4.55h3.06a8 8 0 01-6.33 4.55zM17.93 16h-3.2c.3-1.24.47-2.58.47-4s-.17-2.76-.47-4h3.2a8.04 8.04 0 010 8z"/></svg>
-                                </a>
-                            </li>
                         </ul>
                         <p class="footer-socials-note">@fundaciongetsemani</p>
                     </div>
