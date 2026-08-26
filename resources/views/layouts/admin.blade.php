@@ -61,18 +61,35 @@
                         </svg>
                         Ver sitio
                     </a>
+
+                    <form method="POST" action="{{ route('logout') }}" class="mt-1">
+                        @csrf
+                        <button type="submit"
+                                class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
+                                aria-label="Cerrar sesión">
+                            <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+                            </svg>
+                            Cerrar sesión
+                        </button>
+                    </form>
                 </div>
             </aside>
 
             {{-- Contenido --}}
             <div class="ml-64 flex-1">
-                <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-8 py-4 backdrop-blur">
-                    <h1 class="text-lg font-semibold text-slate-800">
-                        @yield('header', 'Administración')
-                    </h1>
-                    <p class="text-sm text-slate-500">
-                        @yield('header_sub')
-                    </p>
+                <header class="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-8 py-4 backdrop-blur">
+                    <div>
+                        <h1 class="text-lg font-semibold text-slate-800">
+                            @yield('header', 'Administración')
+                        </h1>
+                        <p class="text-sm text-slate-500">
+                            @yield('header_sub')
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        @yield('header_actions')
+                    </div>
                 </header>
 
                 <main class="p-8">
