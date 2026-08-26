@@ -53,7 +53,7 @@
                     </a>
                 </nav>
 
-                <div class="border-t border-slate-800 px-3 py-4">
+                <div class="px-3 py-2">
                     <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800">
                         <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -61,7 +61,9 @@
                         </svg>
                         Ver sitio
                     </a>
+                </div>
 
+                <div class="border-t border-slate-800 px-3 py-4">
                     <form method="POST" action="{{ route('logout') }}" class="mt-1">
                         @csrf
                         <button type="submit"
