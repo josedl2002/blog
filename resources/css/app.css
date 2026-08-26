@@ -48,6 +48,42 @@
     to { transform: rotate(360deg); }
 }
 
+/* --- Estado de carga del listado de contactos --- */
+#contactos-listing.is-loading {
+    position: relative;
+    min-height: 300px;
+}
+
+#contactos-listing.is-loading .contactos-listing-body,
+#contactos-listing.is-loading .contactos-listing-pagination {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+#contactos-listing.is-loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: -1.125rem 0 0 -1.125rem;
+    border: 3px solid rgba(16, 185, 129, 0.2);
+    border-top-color: #10b981;
+    border-radius: 9999px;
+    animation: admin-spin 0.7s linear infinite;
+    z-index: 2;
+}
+
+#contactos-listing.is-loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 250, 252, 0.6);
+    z-index: 1;
+}
+
 /* --- Toasts --- */
 .admin-toasts {
     position: fixed;
@@ -107,6 +143,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     #posts-listing.is-loading::before,
+    #contactos-listing.is-loading::before,
     .admin-toast,
     .admin-toast.is-leaving {
         animation: none;

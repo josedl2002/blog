@@ -8,7 +8,7 @@
         <div class="container">
             <div class="regala-flyer-card">
                 <div class="regala-flyer-media">
-                    <img src="{{ asset('IMG/donaciones.jpeg') }}"
+                    <img src="{{ asset('IMG/donaciones.jpeg') . '?v=2' }}"
                          alt="Donación de útiles escolares"
                          width="1200" height="800"
                          class="regala-flyer-image"
