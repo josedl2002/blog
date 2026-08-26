@@ -37,12 +37,10 @@ class ContactoController extends Controller
             'con_empresa' => Interesado::where('representa_empresa', true)->count(),
         ];
 
-        if ($request->ajax() || $request->wantsJson()) {
+        if ($request->ajax()) {
             $estado = $request->get('estado');
             $empresa = $request->get('empresa');
-            return response()->json([
-                'html' => view('admin.contactos.partials.listing', compact('interesados', 'stats', 'estado', 'empresa'))->render(),
-            ]);
+            return view('admin.contactos.partials.listing', compact('interesados', 'stats', 'estado', 'empresa'));
         }
 
         $estado = $request->get('estado');

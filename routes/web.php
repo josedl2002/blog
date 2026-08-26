@@ -49,9 +49,10 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('contactos', AdminContactoController::class)
             ->only(['index', 'destroy'])
+            ->parameters(['contactos' => 'interesado'])
             ->names('admin.contactos');
 
-        Route::post('/contactos/{contacto}/toggle-leido', [AdminContactoController::class, 'toggleLeido'])
+        Route::post('/contactos/{interesado}/toggle-leido', [AdminContactoController::class, 'toggleLeido'])
             ->name('admin.contactos.toggle-leido');
     });
 });
