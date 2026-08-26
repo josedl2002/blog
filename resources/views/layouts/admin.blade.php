@@ -41,6 +41,14 @@
                         </svg>
                         Categorías
                     </a>
+                    <a href="{{ route('admin.contactos.index') }}"
+                       aria-current="{{ request()->routeIs('admin.contactos.*') ? 'page' : 'false' }}"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs('admin.contactos.*') ? 'bg-[#009637] text-white' : 'hover:bg-slate-800' }}">
+                        <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                        Contactos
+                    </a>
                 </nav>
 
                 <div class="border-t border-slate-800 px-3 py-4">

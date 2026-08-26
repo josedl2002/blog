@@ -14,7 +14,7 @@ const defaultIcon = L.icon({
     shadowSize: [41, 41],
 });
 
-const position = [3.8803688750961025, -77.068978873174];
+const position = [3.885468967912831, -77.07506108472491];
 
 const map = L.map('map', { attributionControl: false }).setView(position, 15);
 

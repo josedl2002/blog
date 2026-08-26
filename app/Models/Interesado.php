@@ -16,9 +16,23 @@ class Interesado extends Model
         'telefono',
         'representa_empresa',
         'nombres_empresa',
+        'leido',
+        'leido_at',
     ];
 
     protected $casts = [
         'representa_empresa' => 'boolean',
+        'leido' => 'boolean',
+        'leido_at' => 'datetime',
     ];
+
+    public function getNombreCompletoAttribute(): string
+    {
+        return "{$this->nombre} {$this->apellido}";
+    }
+
+    public function getEstadoLeidoAttribute(): string
+    {
+        return $this->leido ? 'Leído' : 'No leído';
+    }
 }

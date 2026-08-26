@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initSlugPreview();
     initAlerts();
     initAdminPosts();
+    initAdminContactos();
 });
 
 // Previsualización en vivo de la imagen de portada
@@ -332,4 +333,232 @@ function removeToast(toast) {
     setTimeout(function () {
         if (toast.isConnected) toast.remove();
     }, 250);
+}
+
+// Listado de contactos reactivo (sin recargar la página)
+function initAdminContactos() {
+    const container = document.getElementById('contactos-listing');
+    if (!container) return;
+
+    // Delegación en document: sobrevive a los re-render del listado
+    document.addEventListener('submit', function (event) {
+        const form = event.target.closest('.js-admin-filter');
+        if (form && container.contains(form)) {
+            event.preventDefault();
+            applyContactosFilter(form);
+            return;
+        }
+
+        const mutation = event.target.closest('.js-admin-toggle-leido, .js-admin-delete');
+        if (mutation && container.contains(mutation)) {
+            event.preventDefault();
+            handleContactosMutation(mutation);
+        }
+    });
+
+    document.addEventListener('change', function (event) {
+        const select = event.target.closest('.js-admin-auto-apply');
+        if (!select) return;
+
+        const form = select.closest('.js-admin-filter');
+        if (!form || !container.contains(form)) return;
+
+        if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+        } else {
+            applyContactosFilter(form);
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('#contactos-listing .pagination-wrapper a');
+        if (!link) return;
+
+        const url = new URL(link.getAttribute('href'), window.location.origin);
+        if (url.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        loadContactosListing(url.href, { replace: true });
+    });
+
+    // Modal de detalle
+    document.addEventListener('click', function (event) {
+        const btn = event.target.closest('.js-view-contacto');
+        if (btn) {
+            event.preventDefault();
+            openContactoModal(btn.dataset);
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('#contacto-modal-close, #contacto-modal-close-btn')) {
+            closeContactoModal();
+        }
+    });
+
+    // Cerrar modal con Escape
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeContactoModal();
+        }
+    });
+
+    // Cerrar modal al hacer click en el backdrop
+    document.addEventListener('click', function (event) {
+        const modal = document.getElementById('contacto-modal');
+        if (event.target === modal) {
+            closeContactoModal();
+        }
+    });
+
+    window.addEventListener('popstate', function () {
+        loadContactosListing(window.location.href, { replace: true });
+    });
+
+    function applyContactosFilter(form) {
+        const url = new URL(form.action || window.location.href);
+
+        new FormData(form).forEach(function (value, key) {
+            if (value) {
+                url.searchParams.set(key, value);
+            } else {
+                url.searchParams.delete(key);
+            }
+        });
+
+        url.searchParams.delete('page');
+        loadContactosListing(url.href, { push: true });
+    }
+
+    function handleContactosMutation(form) {
+        if (form.classList.contains('js-admin-delete')) {
+            const button = form.querySelector('[data-confirm]');
+            const message = button
+                ? button.dataset.confirm
+                : '¿Eliminar este contacto? Esta acción no se puede deshacer.';
+            if (!window.confirm(message)) return;
+        }
+
+        const url = new URL(form.action);
+        new URL(window.location.href).searchParams.forEach(function (value, key) {
+            if (!url.searchParams.has(key)) {
+                url.searchParams.set(key, value);
+            }
+        });
+
+        const button = form.querySelector('button[type="submit"]');
+        const originalHtml = button ? button.innerHTML : '';
+        const originalDisabled = button ? button.disabled : false;
+        if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+        setContactosLoading(true);
+
+        fetch(url.href, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+            },
+            body: new FormData(form),
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error('Error de servidor');
+                return response.json();
+            })
+            .then(function (data) {
+                showToast(data.message || 'Cambios guardados.', 'success');
+                swapContactosListing(data.html);
+            })
+            .catch(function () {
+                showToast('No se pudo completar la acción. Recarga la página.', 'error');
+            })
+            .finally(function () {
+                setContactosLoading(false);
+                if (button) {
+                    button.disabled = originalDisabled;
+                    button.removeAttribute('aria-busy');
+                    button.innerHTML = originalHtml;
+                }
+            });
+    }
+
+    function loadContactosListing(url, options) {
+        setContactosLoading(true);
+
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'text/html',
+            },
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error('Error de servidor');
+                return response.text();
+            })
+            .then(function (html) {
+                swapContactosListing(html);
+                if (options && options.replace) {
+                    window.history.replaceState({}, '', url);
+                } else {
+                    window.history.pushState({}, '', url);
+                }
+            })
+            .catch(function () {
+                window.location.href = url;
+            })
+            .finally(function () {
+                setContactosLoading(false);
+            });
+    }
+
+    function setContactosLoading(loading) {
+        container.classList.toggle('is-loading', loading);
+        container.setAttribute('aria-busy', loading ? 'true' : 'false');
+    }
+
+    function swapContactosListing(html) {
+        container.innerHTML = html;
+        container.removeAttribute('aria-busy');
+        initAlerts();
+
+        const heading = container.querySelector('#contactos-listing-heading');
+        if (heading) heading.focus();
+    }
+}
+
+function openContactoModal(data) {
+    const modal = document.getElementById('contacto-modal');
+    if (!modal) return;
+
+    document.getElementById('modal-nombre').textContent = data.nombre || '—';
+    document.getElementById('modal-correo').textContent = data.correo || '—';
+    document.getElementById('modal-telefono').textContent = data.telefono || '—';
+    document.getElementById('modal-empresa').textContent = data.empresa || '—';
+
+    const estadoEl = document.getElementById('modal-estado');
+    if (data.leido === 'true') {
+        estadoEl.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Leído</span>';
+    } else {
+        estadoEl.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>No leído</span>';
+    }
+
+    document.getElementById('modal-fecha').textContent = data.fecha || '—';
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    // Focus trap
+    const closeBtn = document.getElementById('contacto-modal-close-btn');
+    if (closeBtn) closeBtn.focus();
+}
+
+function closeContactoModal() {
+    const modal = document.getElementById('contacto-modal');
+    if (!modal) return;
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
 }
